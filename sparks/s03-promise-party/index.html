@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S03 · Promise Party — DIGHT 340</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    body {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+    #party li {
+      margin-block: 0.5rem;
+      text-transform: capitalize;
+    }
+    :focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 2px;
+    }
+  </style>
+  <script defer src="party.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Promise Party</h1>
+    <p><a href="../../">Back to the hub</a></p>
+  </header>
+
+  <main>
+    <h2 id="party-heading">Your party</h2>
+
+    <!-- role="status": screen readers announce "Loading…", "Loaded", or the error. -->
+    <p id="status" role="status"></p>
+
+    <!-- Empty on purpose: party.js fills it once the party loads. -->
+    <ul id="party" aria-labelledby="party-heading"></ul>
+  </main>
+
+  <footer>
+    <p>DIGHT 340 · Spark 3</p>
+  </footer>
+</body>
+</html>
