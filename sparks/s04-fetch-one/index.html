@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S04 · Fetch One — DIGHT 340</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    body {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+    #card h2 {
+      text-transform: capitalize;
+    }
+    #card img {
+      width: 192px;
+      height: 192px;
+      image-rendering: pixelated;
+    }
+    :focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 2px;
+    }
+  </style>
+  <script defer src="fetch-one.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Fetch One</h1>
+    <p><a href="../../">Back to the hub</a></p>
+  </header>
+
+  <main>
+    <!-- role="status": screen readers announce "Loading…" or the error message. -->
+    <p id="status" role="status"></p>
+
+    <!-- Empty on purpose: fetch-one.js fills it once the Pokémon loads. -->
+    <article id="card"></article>
+  </main>
+
+  <footer>
+    <p>DIGHT 340 · Spark 4</p>
+  </footer>
+</body>
+</html>
