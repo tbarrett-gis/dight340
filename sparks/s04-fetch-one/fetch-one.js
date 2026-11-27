@@ -1,6 +1,6 @@
 // ---- DATA ----
 // Change this to 'pikachuu' (misspelled) to test the error message.
-const name = 'pikachuu';
+const name = 'pikachu';
 
 // ---- FIND ----
 const status = document.querySelector('#status');
