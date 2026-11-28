@@ -1,22 +1,6 @@
-# Mac OS Specific Files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-.AppleDouble
-.LSOverride
-Icon
-.DocumentRevisions-V100
-.fseventsd
-
-# Other Junk to Ignore
-Thumbs.db
-.vscode/
-.idea/
+# DIGHT 340 (Nov 2 kit update). Git leaves these out of your commits.
+# Installed packages: npm install recreates them from package.json.
 node_modules/
-.env
-# DIGHT 340 kit additions (Nov 2 kit update)
 # Build output: the deploy workflow builds it on GitHub (from Nov 4).
 dist/
 .astro/
@@ -25,6 +9,8 @@ test-results/
 playwright-report/
 # In-class Try it together folders: practice, never submitted.
 try/
+# macOS Finder files.
+.DS_Store
 # The kit and its updates, if you unzip one inside your repo
 dight340-starter/
 dight340-update-*/
