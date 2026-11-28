@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P01 · Async Party — DIGHT 340</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    body {
+      max-width: 60rem;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+    /* Three cards per row (six Pokémon = two rows of three). */
+    #party {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    /* Narrow screens and 200% zoom: one card per row so nothing gets squished. */
+    @media (max-width: 40rem) {
+      #party {
+        grid-template-columns: 1fr;
+      }
+    }
+    #party li {
+      border: 2px solid currentColor;
+      border-radius: 0.5rem;
+      padding: 1rem;
+      text-align: center; /* centers the text and the inline <img> */
+    }
+    #party h3,
+    #party .types,
+    #remove-select {
+      text-transform: capitalize;
+    }
+    #party img {
+      width: 96px;
+      height: 96px;
+      image-rendering: pixelated;
+    }
+    form p {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    input,
+    select,
+    button {
+      font: inherit;
+      padding: 0.25rem 0.5rem;
+    }
+    dialog::backdrop {
+      background: rgb(0 0 0 / 0.5);
+    }
+    :focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 2px;
+    }
+  </style>
+  <script defer src="party.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Async Party</h1>
+    <p><a href="../../">Back to the hub</a></p>
+  </header>
+
+  <main>
+    <h2 id="add-heading">Add a Pokémon</h2>
+    <form id="add-form" aria-labelledby="add-heading">
+      <p>
+        <label for="name-input">Pokémon name</label>
+        <input id="name-input" name="name" type="text" required autocomplete="off">
+        <!-- Starts disabled: party.js turns it on once the starting party has loaded. -->
+        <button id="add-button" type="submit" disabled>Add to party</button>
+      </p>
+    </form>
+
+    <h2 id="party-heading">Your party</h2>
+
+    <!-- On the page from the start, so screen readers announce every change to its text. -->
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <!-- Empty on purpose: party.js fills it once the party loads. -->
+    <ul id="party" aria-labelledby="party-heading"></ul>
+
+    <!-- Opens only when the party is full. Esc or Cancel closes it with no change. -->
+    <dialog id="replace-dialog" aria-labelledby="replace-heading">
+      <form method="dialog">
+        <h2 id="replace-heading">Your party is full</h2>
+        <p id="replace-message"></p>
+        <p>
+          <label for="remove-select">Pokémon to remove</label>
+          <select id="remove-select"></select>
+        </p>
+        <p>
+          <button type="submit" value="replace">Replace</button>
+          <button type="submit" value="cancel">Cancel</button>
+        </p>
+      </form>
+    </dialog>
+  </main>
+
+  <footer>
+    <p>DIGHT 340 · Prototype 1</p>
+  </footer>
+</body>
+</html>
