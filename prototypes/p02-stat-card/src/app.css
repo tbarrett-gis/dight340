@@ -1,0 +1,103 @@
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #f7f7f7;
+  margin: 0;
+  padding: 1rem;
+}
+
+header,
+main {
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+/* Input and button sit side by side, and wrap onto two lines when zoomed in. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+}
+
+input,
+button {
+  font: inherit;
+  padding: 0.4rem 0.6rem;
+}
+
+button {
+  background: #1d4ed8;
+  color: #fff;
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+/* A thick outline for keyboard focus, on top of the browser's default. */
+:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 2px;
+}
+
+.message {
+  min-height: 1.5em;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  text-align: left;
+  font-weight: bold;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.25rem 0.5rem 0.25rem 0;
+}
+
+/* Flex goes on a div inside the cell, so the <td> stays a real table cell. */
+.stat-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.value {
+  min-width: 2.5ch;
+}
+
+/* The grey track, with the blue fill inside it. */
+.bar {
+  flex: 1;
+  height: 0.75rem;
+  background: #e5e5e5;
+  border-radius: 0.25rem;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: #1d4ed8;
+  border-radius: 0.25rem;
+}
