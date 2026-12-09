@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { url } from '../lib/url.js';
+---
+
+<Layout title="Home">
+  <h1>Party Site</h1>
+  <p>
+    A practice Astro site. Every page is plain HTML built ahead of time,
+    so it reads fine even with JavaScript turned off.
+  </p>
+  <p><a href={url('party/')}>Meet the party</a></p>
+</Layout>

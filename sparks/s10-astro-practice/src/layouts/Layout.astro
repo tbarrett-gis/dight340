@@ -1,0 +1,64 @@
+---
+import { url } from '../lib/url.js';
+
+const { title } = Astro.props;
+
+const links = [
+  { href: url(''), label: 'Home' },
+  { href: url('party/'), label: 'Party' },
+];
+
+// Compare paths without a trailing slash, so "/party" and "/party/" match.
+const trim = (path) => path.replace(/\/$/, '');
+const current = trim(Astro.url.pathname);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <title>{title} · Party Site</title>
+    <style is:global>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 50rem;
+        margin: 0 auto;
+        padding: 1rem;
+        line-height: 1.5;
+      }
+      nav ul {
+        display: flex;
+        gap: 1rem;
+        list-style: none;
+        padding: 0;
+      }
+      nav a[aria-current='page'] {
+        font-weight: bold;
+        text-decoration-thickness: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Main">
+        <ul>
+          {links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={trim(link.href) === current ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
