@@ -39,6 +39,10 @@ describe('validateNickname', () => {
   it('rejects a nickname of only spaces', () => {
     expect(validateNickname('   ')).not.toBe('')
   })
+  it('counts 12 characters after trimming the ends, and keeps middle spaces', () => {
+    expect(validateNickname(' Sparkysparky ')).toBe('')
+    expect(validateNickname('Mama T')).toBe('')
+  })
   it('rejects 13 characters', () => {
     expect(validateNickname('Thirteen char')).not.toBe('')
   })

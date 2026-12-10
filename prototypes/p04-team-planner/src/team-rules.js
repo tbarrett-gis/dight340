@@ -26,22 +26,19 @@ export function isDuplicate(members, name) {
 
 // ---- NICKNAMES ----
 
-/**
- * Returns '' when the nickname is fine, otherwise the words to show the user.
- * @param {string} nickname
- */
 export function validateNickname(nickname) {
   if (nickname.length === 0) {
     return 'Enter a nickname.'
   }
 
-  // TODO(human): a nickname made of only spaces ("   ") should fail too.
-  // Return the message: 'A nickname can’t be only spaces.'
-  // Hint: you did this in S09 with .trim(). One `if` is enough.
-  // The test "rejects a nickname of only spaces" turns green when it works.
+  const trimmed = nickname.trim()
 
-  if (nickname.length > NICKNAME_MAX) {
-    return `Use ${NICKNAME_MAX} characters or fewer (you have ${nickname.length}).`
+  if (trimmed === '') {
+    return 'A nickname can’t be only spaces.'
+  }
+
+  if (trimmed.length > NICKNAME_MAX) {
+    return `Use ${NICKNAME_MAX} characters or fewer (you have ${trimmed.length}).`
   }
 
   return ''
