@@ -1,5 +1,5 @@
 ---
-import { url } from '../lib/url.js';
+import { url, HUB_URL } from '../lib/url.js';
 
 const { title } = Astro.props;
 
@@ -7,6 +7,8 @@ const links = [
   { href: url(''), label: 'Home' },
   { href: url('party/'), label: 'Party' },
   { href: url('notes/'), label: 'Notes' },
+  // The course hub lives outside this Astro site; see HUB_URL in url.js.
+  { href: HUB_URL, label: 'Hub' },
 ];
 
 // Compare paths without a trailing slash, so "/party" and "/party/" match.
@@ -20,7 +22,7 @@ const current = trim(Astro.url.pathname);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
-    <title>{title} · Party Site</title>
+    <title>{title} · Party and Notes Site</title>
     <style is:global>
       /* Shared "record sleeve" palette. Every pair passes WCAG AA. */
       :root {

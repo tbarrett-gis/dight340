@@ -1,71 +1,33 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { url } from '../lib/url.js';
-import { getSortedNotes, splitTitle, SIDES } from '../lib/notes.js';
-
-// Read the notes at build time so the home page can show real numbers
-// and link straight to the most recent track.
-const notes = await getSortedNotes();
-const counts = Object.entries(SIDES).map(([kind, labels]) => ({
-  label: labels.label,
-  count: notes.filter((note) => note.data.kind === kind).length,
-}));
-const latest = notes.at(-1);
-const latestTitle = latest ? splitTitle(latest.data.title) : null;
+import { url, HUB_URL } from '../lib/url.js';
 ---
 
 <Layout title="Home">
   <header class="sleeve">
     <p class="eyebrow">DIGHT 340 · Fall 2026</p>
-    <h1>Party Site</h1>
+    <h1>Party and Notes Site</h1>
     <p class="lede">
-      A semester of Sparks and Prototypes, pressed into one record. Every page
-      is plain HTML built ahead of time, so it reads fine even with JavaScript
-      turned off.
+      This is my practice Astro site, originally built in S10 but also added
+      upon in S11 to include notes. Please follow the menu bar above or the
+      hotlinks below to navigate.
     </p>
   </header>
 
-  <section class="feature" aria-labelledby="notes-heading">
-    <p class="feature-side">Side A &amp; B</p>
-    <h2 id="notes-heading">
-      <a href={url('notes/')}>Read the Liner Notes</a>
-    </h2>
-    <p>
-      What I meant to build, how I used AI, what I kept or threw out, and
-      what I learned, for every assignment so far.
-    </p>
-    <dl class="stats">
-      {counts.map((item) => (
-        <div>
-          <dt>{item.label}</dt>
-          <dd>{item.count}</dd>
-        </div>
-      ))}
-    </dl>
-    {latest && latestTitle && (
-      <p class="latest">
-        <span class="latest-label">Last Track</span>
-        <a href={url(`notes/${latest.id}/`)}>
-          {latestTitle.code} · {latestTitle.name}
-        </a>
-      </p>
-    )}
-  </section>
-
-  <section class="bonus" aria-labelledby="party-heading">
-    <h2 id="party-heading">Bonus Track</h2>
-    <p>
-      Twelve Pokémon fetched from PokéAPI at build time.
-      <a href={url('party/')}>Meet the Party</a>
-    </p>
-  </section>
+  <p>
+    To read my corpus of Spark / Prototype notes, click here: <a href={url('notes/')}>View the Notes</a>
+  </p>
+  <p>
+    Meet the twelve Pokémon fetched from PokéAPI as part of S10 here: <a href={url('party/')}>Meet the Party</a>
+  </p>
+  <p class="hub-link"><a href={HUB_URL}>← Back to the Hub</a></p>
 </Layout>
 
 <style>
   .sleeve {
     border-bottom: 6px double var(--ink);
     padding-bottom: 1.5rem;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2rem;
   }
   .eyebrow {
     font-family: var(--mono);
@@ -82,99 +44,15 @@ const latestTitle = latest ? splitTitle(latest.data.title) : null;
     font-style: italic;
     margin: 0.25em 0 0.3em;
   }
+  /* No max-width: the intro runs the full column, like the note pages. */
   .lede {
-    max-width: 34rem;
     font-size: 1.15rem;
     color: var(--muted);
     margin: 0;
   }
-
-  /* The main call to action: a dark "record label" panel for the notes. */
-  .feature {
-    background: var(--ink);
-    color: var(--paper);
-    padding: clamp(1.5rem, 5vw, 2.5rem);
-  }
-  .feature-side {
+  .hub-link {
     font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    margin: 0;
-  }
-  .feature h2 {
-    font-size: clamp(2rem, 7vw, 3.25rem);
-    font-style: italic;
-    line-height: 1;
-    margin: 0.4rem 0 1rem;
-  }
-  /* Light link on dark paper; underlined so it never relies on color. */
-  .feature a {
-    color: var(--paper);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.15em;
-  }
-  .feature a:hover {
-    text-decoration-thickness: 4px;
-  }
-  .feature a:focus-visible {
-    outline-color: var(--paper);
-  }
-  .feature > p {
-    max-width: 34rem;
-    margin: 0;
-  }
-
-  .stats {
-    display: flex;
-    gap: 2.5rem;
-    margin: 1.75rem 0 0;
-    padding-top: 1rem;
-    border-top: 1px solid var(--muted);
-  }
-  .stats div {
-    display: flex;
-    flex-direction: column-reverse;
-  }
-  .stats dt {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-  }
-  .stats dd {
-    font-family: var(--mono);
-    font-size: 2.5rem;
-    line-height: 1;
-    margin: 0;
-  }
-
-  .latest {
-    margin: 1.5rem 0 0;
-  }
-  .latest-label {
-    display: block;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-  }
-
-  /* The party page: a smaller, secondary link below the main panel. */
-  .bonus {
-    margin-top: 2rem;
-    border-top: 1px solid var(--ink);
-    padding-top: 1rem;
-  }
-  .bonus h2 {
-    font-family: var(--mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 0.25rem;
-  }
-  .bonus p {
-    margin: 0;
+    font-size: 0.9rem;
+    margin-top: 2.5rem;
   }
 </style>

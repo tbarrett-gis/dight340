@@ -26,7 +26,7 @@ const noteHasH1 = headings.some((heading) => heading.depth === 1);
 ---
 
 <Layout title={note.data.title}>
-  <p class="back"><a href={url('notes/')}>← All notes</a></p>
+  <p class="back"><a href={url('notes/')}>← All Notes</a></p>
 
   <article class="liner">
     <header class="label" aria-hidden={noteHasH1 ? 'true' : undefined}>
@@ -122,10 +122,6 @@ const noteHasH1 = headings.some((heading) => heading.depth === 1);
     font-size: 1.15rem;
     font-style: italic;
     margin: 1.5rem 0 0.5rem;
-  }
-  .body :global(p),
-  .body :global(li) {
-    max-width: 38rem;
   }
   .body :global(pre) {
     background: var(--ink);
