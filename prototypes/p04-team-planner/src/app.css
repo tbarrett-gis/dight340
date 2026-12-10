@@ -1,0 +1,27 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid CanvasText;
+  outline-offset: 3px;
+}
+
+/* Hides text on screen but keeps it for screen readers,
+   e.g. "Edit <hidden>Pikachu</hidden>" so every Edit button has a unique name. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

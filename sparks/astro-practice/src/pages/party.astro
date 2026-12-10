@@ -16,7 +16,7 @@ const party = await Promise.all(list.results.map((entry) => getJson(entry.url)))
 ---
 
 <Layout title="Party">
-  <h1>The first 12 Pokémon</h1>
+  <h1>The First 12 Pokémon</h1>
   <ul class="party">
     {party.map((pokemon) => (
       <li>

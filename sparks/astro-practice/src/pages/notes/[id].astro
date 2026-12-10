@@ -136,7 +136,23 @@ const noteHasH1 = headings.some((heading) => heading.depth === 1);
   }
   .body :global(code) {
     font-family: var(--mono);
-    font-size: 0.9em;
+    font-size: 0.85em;
+  }
+  /* Inline code (not inside a <pre> block) gets a light "chip": a tinted
+     box with a thin border, so it stands out without shouting. */
+  .body :global(:not(pre) > code) {
+    background: var(--chip);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.1em 0.35em;
+    /* Long URLs or expressions may break anywhere instead of overflowing. */
+    overflow-wrap: anywhere;
+    /* When a chip wraps onto two lines, each piece keeps its own box. */
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .body :global(pre) {
+    border-left: 4px solid var(--accent);
   }
   .body :global(blockquote) {
     border-left: 3px solid var(--accent);

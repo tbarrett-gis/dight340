@@ -1,13 +1,180 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { url } from '../lib/url.js';
+import { getSortedNotes, splitTitle, SIDES } from '../lib/notes.js';
+
+// Read the notes at build time so the home page can show real numbers
+// and link straight to the most recent track.
+const notes = await getSortedNotes();
+const counts = Object.entries(SIDES).map(([kind, labels]) => ({
+  label: labels.label,
+  count: notes.filter((note) => note.data.kind === kind).length,
+}));
+const latest = notes.at(-1);
+const latestTitle = latest ? splitTitle(latest.data.title) : null;
 ---
 
 <Layout title="Home">
-  <h1>Party Site</h1>
-  <p>
-    A practice Astro site. Every page is plain HTML built ahead of time,
-    so it reads fine even with JavaScript turned off.
-  </p>
-  <p><a href={url('party/')}>Meet the party</a></p>
+  <header class="sleeve">
+    <p class="eyebrow">DIGHT 340 · Fall 2026</p>
+    <h1>Party Site</h1>
+    <p class="lede">
+      A semester of Sparks and Prototypes, pressed into one record. Every page
+      is plain HTML built ahead of time, so it reads fine even with JavaScript
+      turned off.
+    </p>
+  </header>
+
+  <section class="feature" aria-labelledby="notes-heading">
+    <p class="feature-side">Side A &amp; B</p>
+    <h2 id="notes-heading">
+      <a href={url('notes/')}>Read the Liner Notes</a>
+    </h2>
+    <p>
+      What I meant to build, how I used AI, what I kept or threw out, and
+      what I learned, for every assignment so far.
+    </p>
+    <dl class="stats">
+      {counts.map((item) => (
+        <div>
+          <dt>{item.label}</dt>
+          <dd>{item.count}</dd>
+        </div>
+      ))}
+    </dl>
+    {latest && latestTitle && (
+      <p class="latest">
+        <span class="latest-label">Last Track</span>
+        <a href={url(`notes/${latest.id}/`)}>
+          {latestTitle.code} · {latestTitle.name}
+        </a>
+      </p>
+    )}
+  </section>
+
+  <section class="bonus" aria-labelledby="party-heading">
+    <h2 id="party-heading">Bonus Track</h2>
+    <p>
+      Twelve Pokémon fetched from PokéAPI at build time.
+      <a href={url('party/')}>Meet the Party</a>
+    </p>
+  </section>
 </Layout>
+
+<style>
+  .sleeve {
+    border-bottom: 6px double var(--ink);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0;
+  }
+  h1 {
+    font-size: clamp(3rem, 12vw, 6.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    font-style: italic;
+    margin: 0.25em 0 0.3em;
+  }
+  .lede {
+    max-width: 34rem;
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* The main call to action: a dark "record label" panel for the notes. */
+  .feature {
+    background: var(--ink);
+    color: var(--paper);
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+  }
+  .feature-side {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .feature h2 {
+    font-size: clamp(2rem, 7vw, 3.25rem);
+    font-style: italic;
+    line-height: 1;
+    margin: 0.4rem 0 1rem;
+  }
+  /* Light link on dark paper; underlined so it never relies on color. */
+  .feature a {
+    color: var(--paper);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.15em;
+  }
+  .feature a:hover {
+    text-decoration-thickness: 4px;
+  }
+  .feature a:focus-visible {
+    outline-color: var(--paper);
+  }
+  .feature > p {
+    max-width: 34rem;
+    margin: 0;
+  }
+
+  .stats {
+    display: flex;
+    gap: 2.5rem;
+    margin: 1.75rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--muted);
+  }
+  .stats div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .stats dt {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .stats dd {
+    font-family: var(--mono);
+    font-size: 2.5rem;
+    line-height: 1;
+    margin: 0;
+  }
+
+  .latest {
+    margin: 1.5rem 0 0;
+  }
+  .latest-label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* The party page: a smaller, secondary link below the main panel. */
+  .bonus {
+    margin-top: 2rem;
+    border-top: 1px solid var(--ink);
+    padding-top: 1rem;
+  }
+  .bonus h2 {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.25rem;
+  }
+  .bonus p {
+    margin: 0;
+  }
+</style>
