@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// This runs at BUILD time, not in the visitor's browser.
+async function getJson(address) {
+  const response = await fetch(address);
+  if (!response.ok) {
+    // Failing the build keeps a broken page from being deployed.
+    throw new Error(`PokéAPI returned ${response.status} for ${address}`);
+  }
+  return response.json();
+}
+
+const list = await getJson('https://pokeapi.co/api/v2/pokemon?limit=12');
+const party = await Promise.all(list.results.map((entry) => getJson(entry.url)));
+---
+
+<Layout title="Party">
+  <h1>The first 12 Pokémon</h1>
+  <ul class="party">
+    {party.map((pokemon) => (
+      <li>
+        <img
+          src={pokemon.sprites.front_default}
+          alt=""
+          width="96"
+          height="96"
+        />
+        <h2>{pokemon.name}</h2>
+        <p>Type: {pokemon.types.map((t) => t.type.name).join(', ')}</p>
+      </li>
+    ))}
+  </ul>
+</Layout>
+
+<style>
+  .party {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+  }
+  .party li {
+    border: 1px solid #767676;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    text-align: center;
+  }
+  h2 {
+    text-transform: capitalize;
+    margin: 0;
+  }
+</style>

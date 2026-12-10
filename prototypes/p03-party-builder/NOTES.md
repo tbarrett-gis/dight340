@@ -3,10 +3,10 @@
 ## Intent
 This tool is meant for a trainer who wants to quickly look up candidates by name, check their type, swap them out, etc. instead of having to rely on a note that resets. Many of these components undergirding the program (allowing for dynamic tabbing/accessibility/focus, keeping the party legal, etc.) are brought in from past sparks, but this time we build it out to cache the data so that you can close out of the tab and come back.
 
-## AI Use
+## AI use
 I had AI (Claude Code, v2.1.340, Opus 5.5) write all initial code scaffolding and initialization. When it came to the section where it gave me the TODO, I also went back and forth with Claude on explaining the scope of the code, where certain components and variables were called and what they do, and the logic behind what I was supposed to develop because its first three attempts at explaining it to me made little sense. This took a got lot of time to deal with because I just wasn't catching on.
 
-## Accepted / Changed / Rejected
+## Accepted / changed / rejected
 I accepted the initialization from the agent, as it was correct and set up all of the files appropriately. Where I did push back was in discussing scope and purpose behind the code with the agent. Specifically after initialization, I asked it to clarify the scope and my role. An itial stab at it listed the variables, files created, the components that get the code to work, and also the code I was supposed to write in an adjacent syntax example. This still left out specific background details I was much more interested in, so I qeuried it further:
 ```
 I undertstand that the whole notion is to make it so if the dropdown says all (which, that's not an option in
@@ -29,10 +29,10 @@ let visibleParty = $derived(
 
 This was a tad embarrassing but I now understand how this actually works and I'm beginning to get a better handle on how code elements interact with one another, which is my greatest weakness.
 
-## Dig Deeper
+## Dig deeper
 To understand the assignment, I wanted to brush up on local storage and how it works, so I read `https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-live` upon suggestion from Claude. While not directly about how local storage works, I was interested in ARIA anyways, so I read the article and learned more about `aria-live` which allows elements of a page to be dynamically updated for accessibility reasons as assistive technology may not be able to "see" changes to a dynamic webpage if updated or altered during usage. This attribute is set on an empty element, and when an update to the page occurs, this is filled with a message that alerts the assistive technology tool.
 
-## Open Questions
+## Open questions
 How do I break over the hump of being able to look at the code and quickly get what's going on? I still find myself struggling to grasp anything beyond general setup for code when I first open the codebase, partially because I didn't build it myself but also because I'm struggling to identify what elements are what.
 
 ## Next Step: What I Tried

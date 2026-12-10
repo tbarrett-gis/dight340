@@ -3,7 +3,7 @@
 ## Intent
 This spark is meant to take the build that we developed in Spark 7 (which allows a trainer to view his Pokemon from his phone with ease, including removing specific Pokemon from the party) and enhance the program so that everything is split into components. This way if there is a problem with the code we cna know where to look instead of being forced to debug something small in a huge `app.Svelte` file. This is also helpful as data flows down through the components "tree" so that a component's "child" can read but not change the data (such as where `PartyList.svelte` hands `PartyMember.svelte` its Pokemon). As Claude put it while explaining this conceptually to me, "props go down and callbacks come up."
 
-## AI Use
+## AI use
 I had AI (Claude Code, v2.1.332, Opus 5.5) set up the directory and initialize all of the files, and accepted its initial build though I did have it fix the UI (as described below). After that point, no other code was needed from the agent so I built the HUMAN (TODO) section below:
 
 ```
@@ -16,15 +16,15 @@ I had AI (Claude Code, v2.1.332, Opus 5.5) set up the directory and initialize a
   }
 ```
 
-## Accepted / Changed / Rejected
+## Accepted / changed / rejected
 I accepted the agent's initial build (which essentially copied Spark 7 without node_modules, dist or NOTES.md, renamed it, and set up other needed dependenceies through `npm install`. It then created `Panel.svelte (the layout component)`, `PartyMember.svelte`, and `PartyList.svelte`. Because of these new files it also simplified the `app.Svelte` and updated the hub). 
 
 After initialization, I actually went back and forth with Claude because I didn't like the UI, because adding the Level Up button alongside the Remove button made things wrap weird. After first prompting it, it reorganized both buttons to be under the sprite and title, but I didn't like the container size, alignment, etc. so I prompoted it to fix because why not?
 
-## Dig Deeper
+## Dig deeper
 After concluding the spark, I asked Claude what tripped me up and it noted that scope (which has always been my biggest struggle, figuring out what variables came from where and what is a paramter vs function vs variable... though Claude did point out a few tricks that VSCode uses I didn't know about before to help read the code) and closures were my biggest conceptual deficiency. I read `https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures` to better understand closures and this was super interesting to me. Still kinda wrapping my head around it because MDN used terms like "lexical scoping" that I had to look up, and the concept is coneptual. But this helped me better understand code as if it were a backpack, where all variables created in a function are added to the bag and so after passing any internal function wrapped into another can still retain the information of its past runs, even if the code has run already. 
 
-## Open Questions
+## Open questions
 We've gone over this before and I'm beginning to understand the value of Svelte in creating independent components that allow for proper processing without code corssover and everything "plugging" into each other... but what are other benefits of Svelte? I sometimes feel like this can get complicated and spread out given that this descendency of components work like this:
 ```
 App.svelte              → the page shell (header, main)

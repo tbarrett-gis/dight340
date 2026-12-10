@@ -1,0 +1,141 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { url } from '../../lib/url.js';
+import { getSortedNotes, splitTitle, SIDES } from '../../lib/notes.js';
+
+const notes = await getSortedNotes();
+
+// Split the sorted list into the two "sides" of the record.
+const sides = Object.entries(SIDES).map(([kind, labels]) => ({
+  kind,
+  ...labels,
+  tracks: notes.filter((note) => note.data.kind === kind),
+}));
+---
+
+<Layout title="Notes">
+  <header class="sleeve">
+    <p class="eyebrow">DIGHT 340 · Fall 2026</p>
+    <h1>Liner Notes</h1>
+    <p class="lede">
+      Every Spark and Prototype, in the order it was built, with what I meant
+      to do, how I used AI, and what I learned. {notes.length} tracks.
+    </p>
+  </header>
+
+  {sides.map((side) => (
+    <section class="side" aria-labelledby={`side-${side.kind}`}>
+      <h2 id={`side-${side.kind}`}>
+        <span class="side-letter">{side.side}</span>
+        {side.label}
+      </h2>
+      <ol class="tracklist">
+        {side.tracks.map((note, index) => {
+          const { code, name } = splitTitle(note.data.title);
+          return (
+            <li>
+              <a href={url(`notes/${note.id}/`)}>
+                <span class="track-no" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span class="track-name">{name}</span>
+                <span class="track-code">{code}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  ))}
+</Layout>
+
+<style>
+  .sleeve {
+    border-bottom: 6px double var(--ink);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0;
+  }
+  h1 {
+    font-size: clamp(3rem, 12vw, 6.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    font-style: italic;
+    margin: 0.25em 0 0.3em;
+  }
+  .lede {
+    max-width: 34rem;
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .side + .side {
+    margin-top: 3rem;
+  }
+  h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-size: 1.6rem;
+    margin: 0 0 0.75rem;
+  }
+  .side-letter {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.2em 0.6em;
+  }
+
+  .tracklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--ink);
+  }
+  .tracklist a {
+    display: grid;
+    grid-template-columns: 3rem 1fr auto;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.85rem 0.5rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .tracklist a:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .track-no {
+    font-family: var(--mono);
+    color: var(--accent);
+  }
+  .tracklist a:hover .track-no {
+    color: inherit;
+  }
+  .track-name {
+    font-size: 1.25rem;
+  }
+  /* Underline the name only, so it still reads as a link without color. */
+  .tracklist a .track-name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .track-code {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+  }
+</style>

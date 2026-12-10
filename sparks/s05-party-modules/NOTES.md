@@ -3,7 +3,7 @@
 ## Intent
 This spark is set up to emulate Spark 02, but this time separating the JavaScript sections out (the page code and the js code that essentially dictates how training +1 or removing Pokemon work), and then serving them using Vite and then testing them with Vitest. This allows the user to be able to test the code and its potential deficiencies by breaking it to see if it breaks the right way. As per the instructions, this adheres to the rule that a party cannot have more than one of the same character, and the party cannot exceed 6 Pokemon, which is coded (and was tested) in the JavaScript.
 
-## AI Use
+## AI use
 I had AI (Claude Code, v2.1.332, Opus 5.5) first update the kit in my directory to adhere to new setups and AI policies. After spinning up a new Claude Code session, I initialized as follows: 
 
 ```
@@ -26,13 +26,13 @@ under the `export function canAddMember(party, member) {...}` function. This was
 
 Following this section, Claude completed the `main.js` and `index.html` files, and I individually ran through every test and purposely broke the tests as per the spark instructions online.
 
-## Accepted / Changed / Rejected
+## Accepted / changed / rejected
 Claude and I had to bicker a bit to resolve how to set up the repo, after initial kit configuration (which I accepted Claude to do). My main difficulty is that since the kit update, Claude became very verbal and not succinct, which I at the beginning had to stop it, make it describe updates and changes to the code, the concepts undergirding the files and how they were all linked, how Vite and Vitest all worked in the first place and with this repo, etc. After it initialized the JavaScript files, however, I accepted the code as is, and filled out the human portion (TODO) because the rest of what it wrote worked just phenomenally. I also accepted its addition to main.js and what it wrote in the test files. 
 
-## Dig Deeper
+## Dig deeper
 Because I'm still new to this concept, I read MDN's entry on introducing automated testing: `https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Testing/Automated_testing`. It was in this article that I really realized that these tests aren't so much about the ceractiy of the code itself, as much as its about being able to test several important functions regardless of user device en masse so that steps to production could be accelerated. Rather than learning specific tactics or syntax, I really caught a glimpse of the value and scope of this whole section.
 
-## Open Questions
+## Open questions
 Still not sure I understand how to best approach these tests. Obviously they tackle and test for specific bugs but there are always things that we may not think to consider when writing the logic of the code (because there is no perfect logic). So how do you maximize the yield of tests and how do you reconcile the fact that you can't perfect code or tests?
 
 ## Test Outputs

@@ -20,10 +20,10 @@ whih used a simple `if` statement that determined what should happen to the focu
 One important note was that of using keys thoughout to identify Pokemon in the party: under `<main>` in the `App.svelte` file, individual Pokemon records are called by key (for id) as `{#each party as pokemon (pokemon.id)}` which allows each record to be associated with the specific Pokemon. In doing this assignment, I learned that not having the `#each` key meant that the ID for each record would have been set by the rows, which when deleting a specific Pokemon, shifts and created an unreliable chain of being able to alter the party. Thus, the importance of associating every record with its proper ID as pulled with a key from the APi.
 
 
-## AI Use
+## AI use
 I had AI (Claude Code, v2.1.332, Opus 5.5) set up the directory and initialize all of the files. While the first pass was succcessful, the way that Claude set up the Human TODO assignment required me to take its original code and rewrite it with differing syntax than what was suggested, so I eventually had to pass it an updated `if` statement block that I had been working on, and rewrite the entire TODO task, which it (after a few tries) finally successfully completed alongside proper conceptual explanation of how the index and focus actually worked. After that, I added my own code (attached above).
 
-## Accepted / Changed / Rejected
+## Accepted / changed / rejected
 As mentioned above, outside of initialization I had to push back A TON on Claude this go around. In more specific details, after prompting, planning, initialization (inclouding `App.Svelte`), and then environment buildout, I was given a Human TODO task where Claude gave me a block to write with some general instructions but no description of why this function was needed or what to develop with minor syntactical suggestions. After making a feeble attempt, I asked for clarification:
 ```
 "I don't understand the variables well enough to know what to plug in where. `party` seems to be the `$state` of the individual pulled from the API, and message is enabled as a blank string at the beginning. I don't know how to call index and my attempt:
@@ -39,8 +39,8 @@ After this Claude, suggested that I completely overhaul the `if` conditional sta
 
 My final TODO statement was different from the original spark (S02) where originally, I coded an entire whale of a block that created an element for each member of the party (as part of a `for` loop) that manually assigned the name, nickname, etc. of each Pokemon, created constants for Level Up and Down buttons, and then appended the buttons to the record. While this exercise needed to only display the name, today's code was significantly simpler by simply allowing me to remove the buttons and shift the focus based on a simple parameter of removing the focused buttons if they `===` 0, was greater or less than the legnth of the remaining index, or matched the previous index number. Both serve completely different functions (initializing the setup vs. matching focus on buttons) but they both needed and handled buttons from completely different angles.
 
-## Dig Deeper
+## Dig deeper
 I had no idea even what a tick was before this assignment, so I decided to dig deeper by reading documentation on it at Svelte's site here: `https://svelte.dev/docs/svelte/lifecycle-hooks#tick`. It was here that instead of having an "after update hook" like other codebases, they instead have you use `tick` to update the page before continuing (which was important for our implementation of deleting a Pokemon, recording the index number, and then assigning the focus, dynamically, to that index number and then updating the page view). The goal of tick, in short, is to return a Promise after the statechange resolves.
 
-## Open Questions
+## Open questions
 One interesting question I had was, "If you were to try and deploy a focus change in any other program (not Svelte) what would be different about implementation? And what makes Svelte simpler when it comes to using focus, or does it at all?" After digging in, I learned that simply, focus is a browser task and that every program handles this different. In our case, we had to create a function determining what `focus()` was supposed to do after removing buttons.

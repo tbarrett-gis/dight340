@@ -3,7 +3,7 @@
 ## Intent
 The point of this exercise is to (as described in our creative title) render a party of Pokemon so that a trainer could see what characters are available, "train" them by increasing their level, and remove them as necessary. This will be done by finding the JavaScript array and rendering its elements on the page by adding it to the tree (DOM), and then interacting (listening) with it.
 
-## AI Use
+## AI use
 I had AI (Claude Code, v2.1.327, Opus 5.5) act as my moderator as I initialized the spark and wrote the code. Initially I had it plan the program and write the majority of the code, but it gave me the whole `function render()` to complete myself. Because I understood conceptually how to start but didn't understand the syntax, I had it give me console commands I could use in devtools to conduct similar work and then used that code to create my own function. It also helped redline my mistakes when I hit a bug and couldn't figure out what was wrong (I passed the wrong variable, or misspelled something, etc.).
 
 Some examples of usage include: 
@@ -14,7 +14,7 @@ Some examples of usage include:
   Also, stuff that doesn't have a nickname is still undefined. How do we iron that out? Also how do I get each unordered list to wrap newline without having to write substantial css (do I need to for the scope of this assignment)?"
 Which shows how I did my best to use devtools and past code to try to figure out what I could, and then have Claude walk me through proper patching and debugging.
 
-## Accepted / Changed / Rejected
+## Accepted / changed / rejected
 I accepted all initial code that Claude gave me when initializing the spark. When it came to the actual function that I was responsible for, I found that a couple of pointers or suggestions that Claude gave me didn't make sense and so I wrote them myself and asked Claude to help me debug them to communicate where I had misunderstood its pointers. I rejected its unclear suggestion about how to append `levelButton` and `removeButton` to `li` because it was redundant and came up with a better patch after consulting with Claude. I also critiqued initial css layout that improperly wrapped the list and had Claude redo that bit.
 
 The largest section that I implemented the most accepted / changed / rejected code was in the Human (To-Do) section which block resulted in:
@@ -52,7 +52,7 @@ function render() {
 ```
 initially Claude suggested that I use a `for... of` loop, which I accepted alongside its conceptual suggestion to implement its flow of using a constant, then a `label.textContent`, then build the buttons, and then append the lists. I rejected the itial implementation of how to parse the names and nicknames and instead borrowed a block from my archived `exercise05.js` and refitted it to use a `let` statement to write an `intro` text to better introduce the members by their nickname, species, and level. 
 
-## Dig Deeper
+## Dig deeper
 For this section, Claude asked me, "Suppose you delete the list.replaceChildren(); line, and your loop is written so the page shows all 6 members. You press "Level up Sparky" once. 1. How many `<li>`s are on the page now, and what do they say? and 2. Where does focus land? (Look closely at how `levelUp` picks a button: `querySelectorAll('.level-up-button')[index]`.) and then had me guess what would happen. My answer was that it would return duplicate entires (12 total) and that the focus would land on the old list. I also read `https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceChildren` as part of this portion.
 
 I also decided to do an additional `/dig-deeper` about the difference between `createElement` and `innerHTML`. In this case, using `createElement` + `textContent` makes more sense given its ability to treat it as raw text after being rendered as an object instead of parsing a string as HTML and using it with its associated tags. To test this, Claude prompted me thus:
@@ -65,7 +65,7 @@ I also decided to do an additional `/dig-deeper` about the difference between `c
   3. (Bonus) After step 2, what does the "Level Up" button for Psyduck say? It still uses `textContent`.
 To which I responded that it initially renders `<em>Doug</em>` on the page, but after implementing the `label.innerHTML = intro` then it would render as italics.
 
-## Open Questions
+## Open questions
 Is there a specific benefit to rebuilding every button upon `render()` which is the default? Isn't this what we also discussed about Svelte that it can manage to update just one feature instead of all (or is that something else)? and is there a place that you would want to re-render the whole thing or just an element, and is there a way to do that in vanilla js?
 
 ## /Check Results (sparks/s02-render-party)

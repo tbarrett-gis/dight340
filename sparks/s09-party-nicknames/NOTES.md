@@ -17,10 +17,10 @@ What it Used:
 4. Also correct, `NicknameForm.svelte` uses `bind:this={nicknameInput}` in line 83.
 5. Wrong, the `party.svelte` used `export const party = $state([])` to export a variable instead of using an imbedded let instead of a module. I had a sneaky suspicion I was wrong about this from the beginning but didn't have a good alternative answer off the top of my head.
 
-## AI Use
+## AI use
 I had AI (Claude Code, v2.1.341, Opus 5.5) set up the directory and initialize all of the files. After first initialization and as I was writing the prediction before previewing the code, I realized that I would like AI to more closely adhere to the syntax and examples we had in the lesson plan at `https://matthewgibbons-work.github.io/340/units/svelte-forms/` so I had Claude review the code against this content and rewrite anything that was out of line, that way we were on the same page and I knew what I could expect from this. After that, I asked for conceptual explanation on scope and what we were trying to do, after which I was able to write the whole bit by myself.
 
-## Accepted / Changed / Rejected
+## Accepted / changed / rejected
 As mentioned above, I accepted the first and second initializations, though between the two I corrected Claude by having it refine the code to more closely match the syntax proposed in the class lecture. 
 
 After writing the code, Claude suggested that I use  use `…${MAX_LENGTH} characters or fewer.` so that I could make a message say specifically how many characters to shoot for if I add too long of a name, which I accepted as a good idea. VSCode was rendering some redlines and it did suggest that I fix it with these instructions:
@@ -38,10 +38,10 @@ nicknameInput?.focus()
 ```
 But I didn't bother if it was only a visualization thing, so I skipped that suggestion.
 
-## Dig Deeper
+## Dig deeper
 In problem #3 above (where we determined how to make more than just the text input turn red), I noted that `aria-invalid` and `aria-describedby` would be used but didn't see `<p role="alert">` coming. Upon suggestion from Claude, I decided to look into `https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/alert_role` and `https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role` to determine what the difference between status and alert roles and why I really needed them here.
 
 Expecting something dense, I actually found that these are just simple: ARIA needs to have an alert that can be attached to text content (not dynamic material), so this is made just for that. It's exactly what we've seen before — an alert. The status role is similar to an alert but comes up as a live region that provides information but isn't time sensitive. I honestly thought this would be a lot deeper, but is pretty simple.
 
-## Open Questions
+## Open questions
 Still don't fully understand `bind:this`, when is the best time to use it given that you are just tying a variable to state? Or do you use it all the time?
