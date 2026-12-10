@@ -51,91 +51,87 @@ const sides = Object.entries(SIDES).map(([kind, labels]) => ({
 
 <style>
   .sleeve {
-    border-bottom: 6px double var(--ink);
-    padding-bottom: 1.5rem;
-    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1.25rem;
+    margin-bottom: 2rem;
   }
   .eyebrow {
     font-family: var(--mono);
     font-size: 0.8rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
     color: var(--accent);
     margin: 0;
   }
   h1 {
-    font-size: clamp(3rem, 12vw, 6.5rem);
-    line-height: 0.9;
-    letter-spacing: -0.04em;
-    font-style: italic;
-    margin: 0.25em 0 0.3em;
+    font-size: 2.25rem;
+    line-height: 1.15;
+    margin: 0.25em 0 0.4em;
   }
   .lede {
-    max-width: 34rem;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     color: var(--muted);
     margin: 0;
   }
 
   .side + .side {
-    margin-top: 3rem;
+    margin-top: 2.5rem;
   }
   h2 {
     display: flex;
     align-items: baseline;
-    gap: 0.75rem;
-    font-size: 1.6rem;
-    margin: 0 0 0.75rem;
+    gap: 0.6rem;
+    font-size: 1.35rem;
+    margin: 0 0 0.5rem;
   }
+  /* "Side A" / "Side B": a small muted tag next to the heading. */
   .side-letter {
     font-family: var(--mono);
     font-size: 0.75rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    background: var(--ink);
-    color: var(--paper);
-    padding: 0.2em 0.6em;
+    font-weight: normal;
+    color: var(--muted);
   }
 
   .tracklist {
     list-style: none;
     padding: 0;
     margin: 0;
-    border-top: 1px solid var(--ink);
+    border-top: 1px solid var(--rule);
   }
   .tracklist a {
     display: grid;
-    grid-template-columns: 3rem 1fr auto;
+    grid-template-columns: 2.5rem 1fr auto;
     align-items: baseline;
     gap: 1rem;
-    padding: 0.85rem 0.5rem;
+    padding: 0.6rem 0.5rem;
     border-bottom: 1px solid var(--rule);
     color: var(--ink);
     text-decoration: none;
   }
   .tracklist a:hover {
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--chip);
   }
   .track-no {
     font-family: var(--mono);
-    color: var(--accent);
-  }
-  .tracklist a:hover .track-no {
-    color: inherit;
-  }
-  .track-name {
-    font-size: 1.25rem;
+    font-size: 0.85rem;
+    color: var(--muted);
   }
   /* Underline the name only, so it still reads as a link without color. */
-  .tracklist a .track-name {
+  .track-name {
+    font-size: 1.05rem;
     text-decoration: underline;
-    text-decoration-thickness: 1px;
+    text-decoration-color: var(--rule);
     text-underline-offset: 0.2em;
   }
+  .tracklist a:hover .track-name {
+    text-decoration-color: currentColor;
+  }
+  /* The "S07" / "P02" code, styled like an inline code chip. */
   .track-code {
     font-family: var(--mono);
-    font-size: 0.85rem;
-    letter-spacing: 0.1em;
+    font-size: 0.8rem;
+    background: var(--chip);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.05em 0.4em;
   }
 </style>

@@ -5,15 +5,99 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DIGHT 340 — Thomas Barrett</title>
   <style>
+    /* Same palette as sparks/astro-practice, so the two sites match.
+       Every pair passes WCAG AA in light and dark mode. */
     :root {
       color-scheme: light dark;
-      font-family: system-ui, sans-serif;
-      line-height: 1.5;
+      --paper: #faf8f4;
+      --ink: #1d1a16;
+      --muted: #574f44;
+      --accent: #a8321a;
+      --rule: #ddd5c7;
+      --chip: #efe8db;
+      --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      line-height: 1.6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #1a1816;
+        --ink: #ede6da;
+        --muted: #b5ab9c;
+        --accent: #f0876a;
+        --rule: #3a352f;
+        --chip: #2a2622;
+      }
     }
     body {
-      max-width: 40rem;
+      max-width: 46rem;
       margin: 0 auto;
-      padding: 1rem;
+      padding: 2rem 1.25rem 4rem;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    a {
+      color: var(--accent);
+    }
+    /* A thick, offset outline so keyboard focus is easy to see. */
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    body > header {
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 2.25rem;
+      line-height: 1.15;
+      margin: 0 0 0.4em;
+    }
+    header p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    section + section {
+      margin-top: 2.5rem;
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin: 0 0 0.5rem;
+    }
+    section > p {
+      color: var(--muted);
+      margin: 0 0 0.5rem;
+    }
+
+    /* Each list becomes a column of rows, like the notes list. */
+    main ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid var(--rule);
+    }
+    main li a {
+      display: block;
+      padding: 0.6rem 0.5rem;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--rule);
+      text-underline-offset: 0.2em;
+    }
+    main li a:hover {
+      background: var(--chip);
+      text-decoration-color: currentColor;
+    }
+
+    footer {
+      margin-top: 3rem;
+      font-family: var(--mono);
+      font-size: 0.9rem;
     }
   </style>
 </head>
@@ -38,6 +122,7 @@
         <li><a href="sparks/s09-party-nicknames/">S09 · Party Nicknames</a></li>
         <li><a href="sparks/s10-astro-practice/">S10 · Astro Practice</a></li>
         <li><a href="sparks/astro-practice/notes/">S11 · Notes Collection</a></li>
+        <li><a href="sparks/s12-data-island/NOTES.md">S12 · Data Island (notes)</a></li>
       </ul>
     </section>
 

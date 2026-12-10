@@ -24,22 +24,37 @@ const current = trim(Astro.url.pathname);
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
     <title>{title} · Party and Notes Site</title>
     <style is:global>
-      /* Shared "record sleeve" palette. Every pair passes WCAG AA. */
+      /* Shared palette, also used by the course hub. Every pair passes WCAG AA
+         in both light and dark mode. */
       :root {
-        --paper: #f3ede1;
+        color-scheme: light dark;
+        --paper: #faf8f4;
         --ink: #1d1a16;
         --muted: #574f44;
         --accent: #a8321a;
-        --rule: #c9bfae;
-        --chip: #e7dfcf;
-        --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+        --rule: #ddd5c7;
+        --chip: #efe8db;
+        --code-bg: #1d1a16;
+        --code-ink: #f3ede1;
+        --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
         --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
       }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #1a1816;
+          --ink: #ede6da;
+          --muted: #b5ab9c;
+          --accent: #f0876a;
+          --rule: #3a352f;
+          --chip: #2a2622;
+          --code-bg: #0f0e0d;
+        }
+      }
       body {
-        font-family: var(--serif);
+        font-family: var(--sans);
         background: var(--paper);
         color: var(--ink);
-        max-width: 50rem;
+        max-width: 46rem;
         margin: 0 auto;
         padding: 1rem 1.25rem 4rem;
         line-height: 1.6;
@@ -52,6 +67,10 @@ const current = trim(Astro.url.pathname);
         outline: 3px solid var(--accent);
         outline-offset: 3px;
       }
+      header nav {
+        border-bottom: 1px solid var(--rule);
+        margin-bottom: 2rem;
+      }
       nav ul {
         display: flex;
         gap: 1.5rem;
@@ -59,8 +78,6 @@ const current = trim(Astro.url.pathname);
         padding: 0;
         font-family: var(--mono);
         font-size: 0.85rem;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
       }
       nav a[aria-current='page'] {
         font-weight: bold;
