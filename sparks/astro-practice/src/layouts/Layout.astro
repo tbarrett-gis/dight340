@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import { url, HUB_URL } from '../lib/url.js';
 
 const { title } = Astro.props;
@@ -23,6 +24,8 @@ const current = trim(Astro.url.pathname);
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
     <title>{title} · Party and Notes Site</title>
+    <!-- Swaps pages in place with a view transition instead of a full reload. -->
+    <ClientRouter />
     <style is:global>
       /* Shared palette, also used by the course hub. Every pair passes WCAG AA
          in both light and dark mode. */
@@ -78,6 +81,15 @@ const current = trim(Astro.url.pathname);
         padding: 0;
         font-family: var(--mono);
         font-size: 0.85rem;
+      }
+      /* ClientRouter fades between pages on its own, even when the visitor has
+         asked their system to reduce motion. This turns that fade off. */
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
       }
       nav a[aria-current='page'] {
         font-weight: bold;

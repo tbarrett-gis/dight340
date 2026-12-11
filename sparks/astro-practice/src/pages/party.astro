@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PartyFilter from '../components/PartyFilter.svelte';
 
 // This runs at BUILD time, not in the visitor's browser.
 async function getJson(address) {
@@ -12,43 +13,29 @@ async function getJson(address) {
 }
 
 const list = await getJson('https://pokeapi.co/api/v2/pokemon?limit=12');
-const party = await Promise.all(list.results.map((entry) => getJson(entry.url)));
+const fullParty = await Promise.all(list.results.map((entry) => getJson(entry.url)));
+
+// Each full PokéAPI record is huge. Keep only the four fields the island shows,
+// because every prop is written into the page's HTML for the island to read.
+const party = fullParty.map((pokemon) => ({
+  id: pokemon.id,
+  name: pokemon.name,
+  sprite: pokemon.sprites.front_default,
+  types: pokemon.types.map((t) => t.type.name),
+}));
 ---
 
 <Layout title="Party">
   <h1>The First 12 Pokémon</h1>
-  <ul class="party">
-    {party.map((pokemon) => (
-      <li>
-        <img
-          src={pokemon.sprites.front_default}
-          alt=""
-          width="96"
-          height="96"
-        />
-        <h2>{pokemon.name}</h2>
-        <p>Type: {pokemon.types.map((t) => t.type.name).join(', ')}</p>
-      </li>
-    ))}
-  </ul>
-</Layout>
+  <p>
+    Type part of a name to narrow the party down. The list below is built ahead
+    of time, so it is always here; only the filter needs JavaScript.
+  </p>
+  <noscript>
+    <p><strong>JavaScript is off, so the filter won't work.</strong> The whole party is still listed below.</p>
+  </noscript>
 
-<style>
-  .party {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-    gap: 1rem;
-    list-style: none;
-    padding: 0;
-  }
-  .party li {
-    border: 1px solid #767676;
-    border-radius: 0.5rem;
-    padding: 0.5rem;
-    text-align: center;
-  }
-  h2 {
-    text-transform: capitalize;
-    margin: 0;
-  }
-</style>
+  <!-- client:idle: ship the island's JavaScript once the page has finished
+       loading and the browser is idle. See NOTES.md for why idle. -->
+  <PartyFilter client:idle party={party} />
+</Layout>
