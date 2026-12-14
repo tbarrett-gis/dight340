@@ -1,7 +1,7 @@
-# NOTES — <assignment name>
+# NOTES — Final Project (Digital Humanities)
 
 ## Intent
-What I built, for whom, and why (2–3 sentences).
+For information on this section, please refer to the `INTENT.md` in this directory.
 
 ## AI use
 Tool used. My key prompts or instructions.
