@@ -1,0 +1,11 @@
+---
+// A layout for Markdown pages: Astro passes the page's front matter in.
+import Layout from './Layout.astro';
+const { frontmatter } = Astro.props;
+---
+
+<Layout title={frontmatter.title}>
+  <div class="wrap reading prose">
+    <slot />
+  </div>
+</Layout>

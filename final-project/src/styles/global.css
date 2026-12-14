@@ -1,0 +1,149 @@
+/* Archivo, an open-source variable font, served from our own site. */
+@font-face {
+  font-family: 'Archivo';
+  src: url('../assets/fonts/archivo-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* Three accent fonts, each used for one phrase in the definition. */
+@font-face { font-family: 'VT323'; src: url('../assets/fonts/vt323-latin.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Workbench'; src: url('../assets/fonts/workbench-latin.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Fell'; src: url('../assets/fonts/fell-italic-latin.woff2') format('woff2'); font-style: italic; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0b0c;
+  --panel: #121415;
+  --ink: #eceff0;
+  --muted: #9ba4a8;
+  --line: #272b2e;
+  --coral: #f0705a;
+  --yellow: #e8c15a;
+  --green: #6fc3a6;
+  /* A thin border that catches light at the top left, like a metal edge. */
+  --edge: linear-gradient(160deg, #ffffff70, #ffffff1c 35%, #ffffff12 70%, #ffffff40);
+  --nav-height: 55px;
+}
+
+/* Each project has one color. These classes hand it to everything inside. */
+.coral { --accent: var(--coral); }
+.yellow { --accent: var(--yellow); }
+.green { --accent: var(--green); }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 0.9375rem/1.6 'Archivo', Arial, sans-serif;
+}
+main { flex: 1; }
+
+/* Home and Collections fill the window exactly, so there is nothing to scroll.
+   On small or zoomed-in screens they scroll as usual, or text would be cut off. */
+@media (min-width: 761px) and (min-height: 600px) {
+  body.fit { height: 100svh; min-height: 0; overflow: hidden; }
+  /* main gets exactly the space left between the header and the footer. */
+  body.fit main { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); }
+}
+
+h1, h2, h3 {
+  font-stretch: 108%;
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  margin: 0;
+}
+a { color: inherit; text-underline-offset: 0.22em; }
+img { max-width: 100%; height: auto; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.wrap {
+  width: 100%;
+  max-width: 74rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Draws --edge as a 1px border: fill the box, then mask out its middle. */
+.edge { position: relative; }
+.edge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  background: var(--edge);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.4rem 1.35rem;
+  border: 0;
+  background: linear-gradient(#1c1f21, #101213);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 520;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { background: linear-gradient(#2a2e31, #181b1d); }
+.button.primary { background: linear-gradient(#fff, #cfd5d7); color: var(--bg); }
+.button.primary:hover { background: #fff; }
+
+/* Reading pages: reflections and notes. */
+.reading { max-width: 48rem; padding-block: 3.25rem 4.5rem; }
+.reading h1 { font-size: 1.75rem; margin-bottom: 1.25rem; }
+
+/* Text that comes from a Markdown file. */
+.prose h2 { font-size: 1.15rem; margin: 2rem 0 0.6rem; }
+.prose h3 { font-size: 1rem; margin: 1.5rem 0 0.5rem; }
+.prose > :first-child { margin-top: 0; }
+/* A picture in Markdown, with its caption in italics on the next line. */
+.prose p:has(img) { max-width: none; margin: 1.4rem 0 1.8rem; line-height: 1.45; }
+.prose p:has(img) em { display: block; margin-top: 0.5rem; color: var(--muted); font-size: 0.8125rem; font-style: normal; }
+.prose img { display: block; width: 100%; height: auto; }
+/* Pictures that sit beside the text, taking turns on the right and left. */
+@media (min-width: 641px) {
+  .wrap-images p:has(img) { float: right; width: 46%; margin: 0.35rem 0 1rem 1.6rem; }
+  .wrap-images p:has(img).left { float: left; margin: 0.35rem 1.6rem 1rem 0; }
+  .wrap-images h2 { clear: both; }
+}
+.prose p, .prose li { max-width: 76ch; overflow-wrap: anywhere; }
+.prose a { color: var(--accent, var(--ink)); }
+.prose pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  font-size: 0.8125rem;
+}
+.prose :not(pre) > code { background: #1d2022; padding: 0.1em 0.35em; }
+.prose blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 1px solid var(--muted); color: var(--muted); }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 0.4rem 0.7rem; text-align: left; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

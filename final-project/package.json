@@ -9,9 +9,16 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "test": "vitest run",
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.4.14"
+    "@astrojs/svelte": "^9.1.7",
+    "astro": "^7.4.14",
+    "svelte": "^5.61.0",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
   }
 }
