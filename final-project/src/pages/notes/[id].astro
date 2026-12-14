@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { url } from '../../lib/url.js';
+import { sortNotes } from '../../lib/notes.js';
+
+// One page per note, each with its neighbours for the links at the bottom.
+export async function getStaticPaths() {
+  const notes = sortNotes(await getCollection('notes'));
+  return notes.map((note, i) => ({
+    params: { id: note.id },
+    props: { note, previous: notes[i - 1], following: notes[i + 1] },
+  }));
+}
+
+const { note, previous, following } = Astro.props;
+const { Content } = await render(note);
+---
+
+<Layout title={note.data.title}>
+  <div class="wrap reading">
+    <p><a href={url('notes/')}>All Notes</a></p>
+    <!-- Each NOTES.md starts with its own "# NOTES — …" line, which is the h1. -->
+    <article class="prose"><Content /></article>
+    <nav aria-label="Other Notes">
+      {previous && <a href={url(`notes/${previous.id}/`)}><small>Previous</small>{previous.data.title}</a>}
+      {following && <a class="following" href={url(`notes/${following.id}/`)}><small>Next</small>{following.data.title}</a>}
+    </nav>
+  </div>
+</Layout>
+
+<style>
+  p { margin: 0 0 1.5rem; font-size: 0.875rem; }
+  nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  small { display: block; color: var(--muted); }
+  .following { grid-column: 2; text-align: right; }
+</style>

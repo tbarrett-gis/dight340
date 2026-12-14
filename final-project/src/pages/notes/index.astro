@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { url } from '../../lib/url.js';
+import { sortNotes, splitTitle } from '../../lib/notes.js';
+
+const notes = sortNotes(await getCollection('notes'));
+const groups = [
+  { id: 'sparks', label: 'Sparks' },
+  { id: 'prototypes', label: 'Prototypes' },
+].map((group) => ({ ...group, notes: notes.filter((note) => note.data.kind === group.id) }));
+---
+
+<Layout title="Notes">
+  <div class="wrap reading">
+    <h1>Notes</h1>
+    <p>How I built this: the notes from every Spark and Prototype this term.</p>
+    {groups.map((group) => (
+      <section aria-labelledby={group.id}>
+        <h2 id={group.id}>{group.label}</h2>
+        <ul>
+          {group.notes.map((note) => {
+            const { code, name } = splitTitle(note.data.title);
+            return <li><a href={url(`notes/${note.id}/`)}><span>{code}</span>{name}</a></li>;
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Layout>
+
+<style>
+  h2 { font-size: 1.05rem; margin: 2rem 0 0.7rem; }
+  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  a { display: grid; grid-template-columns: 3.25rem 1fr; padding: 0.7rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  a:hover { background: var(--panel); text-decoration: underline; }
+  span { color: var(--muted); }
+</style>
