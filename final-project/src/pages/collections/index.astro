@@ -1,0 +1,15 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CollectionsStage from '../../components/CollectionsStage.astro';
+import { getSortedExamples, toProject } from '../../lib/examples.js';
+
+const projects = (await getSortedExamples()).map(toProject);
+---
+
+<Layout title="Collections" fit>
+  <CollectionsStage projects={projects} />
+</Layout>
+
+<script>
+  import '../../scripts/card.js';
+</script>

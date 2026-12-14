@@ -1,0 +1,126 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import CollectionsStage from '../../components/CollectionsStage.astro';
+import MetArtTool from '../../components/MetArtTool.svelte';
+import { getSortedExamples, toProject } from '../../lib/examples.js';
+import { getArtwork } from '../../lib/met.js';
+import { url } from '../../lib/url.js';
+
+// One page per Markdown file in src/content/examples/.
+export async function getStaticPaths() {
+  const examples = await getSortedExamples();
+  return examples.map((example) => ({ params: { id: example.id }, props: { example, examples } }));
+}
+
+const { example, examples } = Astro.props;
+const { data } = example;
+const { Content } = await render(example);
+
+// Runs when the site is BUILT: the art tool's first work arrives as finished
+// HTML. If the Met doesn't answer, the tool starts empty and the site still deploys.
+let firstArtwork = null;
+if (data.metObjectId) {
+  try {
+    firstArtwork = await getArtwork(data.metObjectId);
+  } catch (error) {
+    console.warn(`Met record ${data.metObjectId} could not be fetched: ${error.message}`);
+  }
+}
+---
+
+<Layout title={data.title} fit>
+  <CollectionsStage projects={examples.map(toProject)} activeId={example.id} />
+
+  <dialog open class:list={['card', 'edge', data.color]} data-id={example.id} aria-labelledby="card-title">
+    <a class="close button edge" href={url('collections/')} aria-label="Close and return to the globe">
+      <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1 1 13"></path></svg>
+    </a>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="card-title">
+      <header>
+        <Image src={data.cover.src} alt={data.cover.alt} width={1100} loading="eager" />
+        <div>
+          <h2 id="card-title">{data.title}</h2>
+          <p><span class="dot"></span>{data.kind}</p>
+        </div>
+      </header>
+
+      <div class="body">
+        {data.metObjectId && (
+          <section class="tool" aria-labelledby="tool-title">
+            <h2 id="tool-title">Search the Collection</h2>
+            <!-- client:idle: the tool loads once the page has settled, because
+                 visitors see the card and its text before they use it. -->
+            <MetArtTool client:idle firstArtwork={firstArtwork} />
+            <noscript><p>This tool needs JavaScript. You can still <a href={data.projectUrl}>search the collection at the Met</a>.</p></noscript>
+          </section>
+        )}
+
+        <div class:list={['prose', { 'wrap-images': data.pictures === 'wrap' }]}><Content /></div>
+
+        <section aria-labelledby="links-title">
+          <h2 id="links-title">Project and Sources</h2>
+          <ul class="links">
+            <li><a href={data.projectUrl}>{data.projectLinkText}</a></li>
+            {data.sources.map((source) => <li><a href={source.url}>{source.title}</a></li>)}
+          </ul>
+          <p class="credit"><a href={url(`credits/#${example.id}`)}>Image Credits</a></p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+</Layout>
+
+<script>
+  import '../../scripts/card.js';
+</script>
+
+<style>
+  .card {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    width: min(50rem, calc(100vw - 2rem));
+    height: min(86vh, 54rem);
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: var(--panel);
+    color: inherit;
+    box-shadow: 0 40px 90px #000c;
+  }
+  /* The light edge must sit above the pictures inside. */
+  .card::before { z-index: 2; }
+  .card::backdrop { background: #08090aa3; }
+  .scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+  .scroll:focus-visible { outline-offset: -4px; }
+
+  .close { position: absolute; top: 0.9rem; right: 0.9rem; z-index: 3; width: 44px; padding: 0; background: #0a0b0cd9; }
+  .close svg { width: 15px; stroke: currentColor; stroke-width: 1.6; }
+
+  header { position: relative; display: flex; align-items: flex-end; min-height: 19rem; padding: 1.5rem 2rem; }
+  header img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* Darkens the bottom of the picture so the title stays readable. */
+  header::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#12141500 25%, #121415d9 72%, var(--panel)); }
+  header div { position: relative; z-index: 1; }
+  header h2 { font-size: 1.7rem; }
+  header p { display: flex; align-items: center; gap: 0.6rem; margin: 0.45rem 0 0; color: #cdd3d5; font-size: 0.875rem; }
+
+  .body { padding: 0.5rem 2rem 2.5rem; }
+  .body section { clear: both; }
+  .body section > h2 { font-size: 1.15rem; margin: 2rem 0 0.9rem; }
+  .credit { margin: 1.5rem 0 0; color: var(--muted); font-size: 0.8125rem; }
+  .tool { margin-bottom: 2.5rem; }
+
+  .links { margin: 0; padding-left: 1.1rem; }
+  .links a { color: var(--accent); }
+
+  @media (max-width: 640px) {
+    header { min-height: 14rem; padding: 1.25rem; }
+    .body { padding-inline: 1.25rem; }
+  }
+</style>

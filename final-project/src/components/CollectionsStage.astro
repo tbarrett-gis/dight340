@@ -1,0 +1,50 @@
+---
+// The globe and the list of projects. Shown on the Collections page, and
+// again behind each project's card.
+import Globe from './Globe.svelte';
+
+const { projects, activeId = null } = Astro.props;
+---
+
+<div class="stage">
+  <!-- client:load: the globe is the first thing on the page, so it starts at once.
+       transition:persist keeps the same globe, still turning, between pages. -->
+  <Globe client:load transition:persist="globe" projects={projects} activeId={activeId} />
+
+  <div class="wrap over">
+    <div class="side">
+      <h1>Collections</h1>
+      <ul>
+        {projects.map((project) => (
+          <li class={project.color}>
+            <a id={`open-${project.id}`} href={project.href}>
+              <span class="dot"></span>
+              <span><strong>{project.title}</strong><small>{project.place}</small></span>
+              <svg viewBox="0 0 14 10" aria-hidden="true"><path d="M0 5h13M9 1l4 4-4 4"></path></svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<style>
+  .stage { position: relative; overflow: hidden; }
+  /* The text sits over the globe, but lets drags through to it. */
+  .over { position: relative; height: 100%; display: flex; align-items: center; pointer-events: none; }
+  .side { width: 19.5rem; pointer-events: auto; }
+  h1 { font-size: 1.75rem; margin-bottom: 1.1rem; }
+  ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+  a { display: grid; grid-template-columns: 9px 1fr auto; gap: 0.9rem; align-items: center; padding: 0.8rem 0; border-top: 1px solid var(--line); text-decoration: none; }
+  strong { display: block; font-weight: 520; line-height: 1.35; }
+  small { color: var(--muted); font-size: 0.8125rem; }
+  svg { width: 14px; fill: none; stroke: var(--muted); transition: translate 0.2s; }
+  a:hover strong { color: var(--accent); }
+  a:hover svg { stroke: var(--accent); translate: 4px; }
+
+  @media (max-width: 760px) {
+    .stage { height: auto; min-height: 0; }
+    .side { width: 100%; padding-block: 1rem 2.5rem; }
+  }
+</style>
