@@ -41,7 +41,7 @@ if (data.metObjectId) {
       <header>
         <Image src={data.cover.src} alt={data.cover.alt} width={1100} loading="eager" />
         <div>
-          <h2 id="card-title">{data.title}</h2>
+          <h2 id="card-title" class="title">{data.title}</h2>
           <p><span class="dot"></span>{data.kind}</p>
         </div>
       </header>
@@ -57,7 +57,7 @@ if (data.metObjectId) {
           </section>
         )}
 
-        <div class:list={['prose', { 'wrap-images': data.pictures === 'wrap' }]}><Content /></div>
+        <div class:list={['prose', { 'wrap-images': data.pictures === 'wrap', zoomable: data.pictures === 'full' }]}><Content /></div>
 
         <section aria-labelledby="links-title">
           <h2 id="links-title">Project and Sources</h2>
@@ -107,7 +107,7 @@ if (data.metObjectId) {
   /* Darkens the bottom of the picture so the title stays readable. */
   header::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#12141500 25%, #121415d9 72%, var(--panel)); }
   header div { position: relative; z-index: 1; }
-  header h2 { font-size: 1.7rem; }
+  header h2 { font-size: 1.95rem; }
   header p { display: flex; align-items: center; gap: 0.6rem; margin: 0.45rem 0 0; color: #cdd3d5; font-size: 0.875rem; }
 
   .body { padding: 0.5rem 2rem 2.5rem; }

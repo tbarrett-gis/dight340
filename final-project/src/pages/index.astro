@@ -7,6 +7,9 @@ import { url } from '../lib/url.js';
 
 const projects = (await getSortedExamples()).map(toProject);
 
+// A non-breaking space (\u00a0) keeps the last two words on one line.
+const keepLastWords = (text) => text.replace(/ (\S+)$/, '\u00a0$1');
+
 const background = await getImage({ src: hero, format: 'webp', quality: 80 });
 
 // Suggested sources: Thomas needs to read these and keep, swap, or add to them.
@@ -17,7 +20,7 @@ const sources = [
 ---
 
 <Layout title="Home" fit>
-  <div class="hero" style={`background-image: url('${background.src}')`}>
+  <div class="hero" style={`--photo: url('${background.src}')`}>
     <div class="panel edge">
       <h1>What Are the Digital Humanities?</h1>
       <p class="definition">
@@ -34,17 +37,19 @@ const sources = [
           <Fragment>{i > 0 && ', '}<a href={source.url}>{source.title}</a></Fragment>
         ))}
       </p>
-      <a class="eyebrow" href={url('collections/')}>Explore Examples <span aria-hidden="true">→</span></a>
-      <ul class="cards">
-        {projects.map((project) => (
-          <li>
-            <a class:list={['card', 'edge', project.color]} href={project.href}>
-              <strong>{project.title}</strong>
-              <span class="kind">{project.kind}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div class="strip">
+        <h2 class="title">Explore<br />Examples:</h2>
+        <ul>
+          {projects.map((project) => (
+            <li>
+              <a class={project.color} href={project.href}>
+                <strong class="title">{project.title}</strong>
+                <span class="kind">{keepLastWords(project.kind)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </div>
 </Layout>
@@ -55,16 +60,18 @@ const sources = [
     display: grid;
     place-items: center;
     padding: 1rem;
-    background: center / cover;
+    /* The flat dark layer dims the picture and softens its contrast. */
+    background: linear-gradient(#0a0b0c8c, #0a0b0c8c), var(--photo) center / cover;
   }
   .panel {
-    width: min(47rem, 100%);
-    padding: 2rem clamp(1.25rem, 5vw, 3.25rem);
-    background: #0a0b0cd1;
+    width: min(52rem, 100%);
+    --side: clamp(1.25rem, 5vw, 3.5rem);
+    padding: 2.25rem var(--side) 0;
+    background: #0a0b0cdb;
     backdrop-filter: blur(5px);
     text-align: center;
   }
-  h1 { margin-bottom: 1.25rem; font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+  h1 { margin-bottom: 1.1rem; font-size: clamp(1.85rem, 3.7vw, 2.7rem); }
   .definition {
     margin: 0 0 1.1rem;
     font-size: 1.0625rem;
@@ -75,35 +82,44 @@ const sources = [
   }
   /* line-height 0 stops a larger word from pushing its own line apart. */
   .definition span { color: var(--accent); line-height: 0 !important; }
-  .code { font: 1.45em 'VT323', monospace; }
+  .code { font: 1.12em 'Share Tech Mono', monospace; letter-spacing: -0.02em; }
   .pixel { font: 1.2em 'Workbench', monospace; word-spacing: -0.3em; }
   .print { font: italic 1.62em 'Fell', Georgia, serif; }
-  .sources { margin: 0 0 0.9rem; color: #b3bbbe; font-size: 0.875rem; }
-  .eyebrow { display: inline-block; margin-bottom: 0.6rem; padding: 0.3rem; font-size: 0.8125rem; font-weight: 560; letter-spacing: 0.04em; text-decoration: none; }
-  .eyebrow:hover { text-decoration: underline; }
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
-  .card {
+  .sources { margin: 0 0 1.75rem; color: #b3bbbe; font-size: 0.8125rem; font-style: italic; }
+
+  /* Four touching boxes, flush with the bottom and sides of the panel. */
+  .strip {
+    display: grid;
+    grid-template-columns: 1fr 3.6fr;
+    margin-inline: calc(-1 * var(--side));
+    border-top: 1px solid #ffffff2e;
+    text-align: left;
+  }
+  .strip h2 { align-self: center; padding: 1rem 0.5rem 1rem 1.4rem; font-size: 1.35rem; line-height: 1.2; }
+  ul { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; }
+  li { border-left: 1px solid #ffffff2e; }
+  li a {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: 0.6rem;
     height: 100%;
-    padding: 0.8rem 0.9rem;
-    border-top: 2px solid var(--accent);
-    background: #15181ae0;
-    color: var(--ink);
-    font-size: 0.875rem;
-    line-height: 1.35;
-    text-align: left;
+    padding: 1rem 1.1rem;
+    box-shadow: inset 0 2px var(--accent);
+    line-height: 1.3;
+    text-align: center;
     text-decoration: none;
   }
-  .card:hover { background: #23282be6; }
-  .card strong { font-weight: 560; }
+  li a:hover { background: #ffffff14; }
+  li a:focus-visible { outline-offset: -4px; }
+  li strong { font-size: 1rem; line-height: 1.25; }
   .kind { color: #b3bbbe; font-size: 0.75rem; }
 
-  @media (max-width: 560px) {
+  @media (max-width: 760px) {
     /* Justified text leaves wide holes in narrow columns. */
     .definition { text-align: center; }
-    .cards { grid-template-columns: 1fr; }
+    .strip, ul { grid-template-columns: 1fr; }
+    .strip h2 { padding: 1rem 1.1rem; }
+    li { border: 0; border-top: 1px solid #ffffff2e; }
   }
 </style>

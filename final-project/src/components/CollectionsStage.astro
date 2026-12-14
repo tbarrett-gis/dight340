@@ -19,7 +19,7 @@ const { projects, activeId = null } = Astro.props;
           <li class={project.color}>
             <a id={`open-${project.id}`} href={project.href}>
               <span class="dot"></span>
-              <span><strong>{project.title}</strong><small>{project.place}</small></span>
+              <span><strong class="title">{project.title}</strong><small>{project.place}</small></span>
               <svg viewBox="0 0 14 10" aria-hidden="true"><path d="M0 5h13M9 1l4 4-4 4"></path></svg>
             </a>
           </li>
@@ -34,10 +34,10 @@ const { projects, activeId = null } = Astro.props;
   /* The text sits over the globe, but lets drags through to it. */
   .over { position: relative; height: 100%; display: flex; align-items: center; pointer-events: none; }
   .side { width: 19.5rem; pointer-events: auto; }
-  h1 { font-size: 1.75rem; margin-bottom: 1.1rem; }
+  h1 { font-size: 2.1rem; margin-bottom: 1.1rem; }
   ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
   a { display: grid; grid-template-columns: 9px 1fr auto; gap: 0.9rem; align-items: center; padding: 0.8rem 0; border-top: 1px solid var(--line); text-decoration: none; }
-  strong { display: block; font-weight: 520; line-height: 1.35; }
+  strong { display: block; font-size: 1.0625rem; line-height: 1.25; }
   small { color: var(--muted); font-size: 0.8125rem; }
   svg { width: 14px; fill: none; stroke: var(--muted); transition: translate 0.2s; }
   a:hover strong { color: var(--accent); }

@@ -33,7 +33,7 @@
   // they are plain variables instead of $state.
   const view = { lng: 62, lat: 24 };
   let turn: { start: number; fromLng: number; fromLat: number; byLng: number; byLat: number } | null = null;
-  let drag: { x: number; y: number } | null = null;
+  let drag: { x: number; y: number; moved: number } | null = null;
 
   const prefersLessMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -189,7 +189,7 @@
 
   function startDrag(event: PointerEvent) {
     turn = null;
-    drag = { x: event.clientX, y: event.clientY };
+    drag = { x: event.clientX, y: event.clientY, moved: 0 };
     canvas.setPointerCapture(event.pointerId);
   }
 
@@ -197,11 +197,14 @@
     if (!drag) return;
     view.lng -= (event.clientX - drag.x) * 0.2;
     view.lat = Math.max(-40, Math.min(50, view.lat + (event.clientY - drag.y) * 0.2));
-    drag = { x: event.clientX, y: event.clientY };
+    const moved = drag.moved + Math.abs(event.clientX - drag.x) + Math.abs(event.clientY - drag.y);
+    drag = { x: event.clientX, y: event.clientY, moved };
     draw();
   }
 
-  function endDrag() {
+  function endDrag(event: PointerEvent) {
+    // A click that barely moved isn't a drag: it stops or starts the globe.
+    if (event.type === 'pointerup' && drag && drag.moved < 5) paused = !paused;
     drag = null;
   }
 </script>
@@ -233,6 +236,8 @@
     {/if}
   {/each}
 
+  <!-- Moving content needs a way to stop it (WCAG 2.2.2). Mouse and touch: click
+       the globe. Keyboard and screen reader: this button, which shows on focus. -->
   <button class="button edge" type="button" onclick={() => (paused = !paused)}>
     {paused ? 'Rotate Globe' : 'Pause Rotation'}
   </button>
@@ -249,7 +254,8 @@
   .pin span { position: absolute; left: 36px; padding: 3px 9px; background: #0a0b0ce0; font-size: 0.8125rem; font-weight: 560; white-space: nowrap; }
   .pin.flip span { left: auto; right: 36px; }
 
-  button { position: absolute; right: 1.5rem; bottom: 1.5rem; }
+  button { position: absolute; right: 1.5rem; bottom: 1.5rem; opacity: 0; pointer-events: none; }
+  button:focus-visible { opacity: 1; }
 
   @media (max-width: 760px) {
     .globe { position: relative; inset: auto; height: 92vw; }

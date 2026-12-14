@@ -7,10 +7,13 @@
   font-display: swap;
 }
 
-/* Three accent fonts, each used for one phrase in the definition. */
-@font-face { font-family: 'VT323'; src: url('../assets/fonts/vt323-latin.woff2') format('woff2'); font-display: swap; }
+/* Three accent fonts for the definition on Home. */
+@font-face { font-family: 'Share Tech Mono'; src: url('../assets/fonts/share-tech-mono-latin.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Workbench'; src: url('../assets/fonts/workbench-latin.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Fell'; src: url('../assets/fonts/fell-italic-latin.woff2') format('woff2'); font-style: italic; font-display: swap; }
+
+/* The title font. */
+@font-face { font-family: 'Libre Caslon'; src: url('../assets/fonts/libre-caslon-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 
 :root {
   color-scheme: dark;
@@ -24,6 +27,7 @@
   --green: #6fc3a6;
   /* A thin border that catches light at the top left, like a metal edge. */
   --edge: linear-gradient(160deg, #ffffff70, #ffffff1c 35%, #ffffff12 70%, #ffffff40);
+  --title-font: 'Libre Caslon', Georgia, serif;
   --nav-height: 55px;
 }
 
@@ -60,6 +64,12 @@ h1, h2, h3 {
   letter-spacing: -0.012em;
   text-wrap: balance;
   margin: 0;
+}
+/* Page and project titles. */
+h1, .title {
+  font-family: var(--title-font);
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 a { color: inherit; text-underline-offset: 0.22em; }
 img { max-width: 100%; height: auto; }
@@ -114,16 +124,17 @@ img { max-width: 100%; height: auto; }
 
 /* Reading pages: reflections and notes. */
 .reading { max-width: 48rem; padding-block: 3.25rem 4.5rem; }
-.reading h1 { font-size: 1.75rem; margin-bottom: 1.25rem; }
+.reading h1 { font-size: 2rem; margin-bottom: 1.25rem; }
 
 /* Text that comes from a Markdown file. */
 .prose h2 { font-size: 1.15rem; margin: 2rem 0 0.6rem; }
 .prose h3 { font-size: 1rem; margin: 1.5rem 0 0.5rem; }
 .prose > :first-child { margin-top: 0; }
 /* A picture in Markdown, with its caption in italics on the next line. */
-.prose p:has(img) { max-width: none; margin: 1.4rem 0 1.8rem; line-height: 1.45; }
+.prose p:has(img) { margin: 1.4rem 0 1.8rem; line-height: 1.45; }
 .prose p:has(img) em { display: block; margin-top: 0.5rem; color: var(--muted); font-size: 0.8125rem; font-style: normal; }
 .prose img { display: block; width: 100%; height: auto; }
+.zoom { display: block; cursor: zoom-in; }
 /* Pictures that sit beside the text, taking turns on the right and left. */
 @media (min-width: 641px) {
   .wrap-images p:has(img) { float: right; width: 46%; margin: 0.35rem 0 1rem 1.6rem; }

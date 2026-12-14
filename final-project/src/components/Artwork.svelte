@@ -9,7 +9,7 @@
 </script>
 
 <article>
-  <img src={artwork.image} alt="{artwork.title}, from the Met collection" />
+  <img src={artwork.image} alt="{artwork.title}, from the Met collection" decoding="sync" />
   <div>
     <h3>{artwork.title}</h3>
     <dl>

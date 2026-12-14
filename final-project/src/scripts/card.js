@@ -5,6 +5,21 @@ import { navigate } from 'astro:transitions/client';
 // Which project was just closed, so focus can go back to its link.
 let justClosed = null;
 
+// Makes each map a link to its largest copy, since the labels are small.
+function linkToFullSize(image) {
+  // srcset looks like "small.webp 640w, big.webp 1600w". Keep the widest.
+  const sizes = image.srcset.split(', ').map((item) => item.split(' '));
+  const [largest] = sizes.sort((a, b) => parseInt(b[1], 10) - parseInt(a[1], 10))[0];
+  const link = document.createElement('a');
+  link.href = largest || image.src;
+  link.target = '_blank';
+  link.className = 'zoom';
+  link.setAttribute('aria-label', `${image.alt}. Open full size in a new tab.`);
+  image.replaceWith(link);
+  link.append(image);
+  link.parentElement.querySelector('em')?.append(' (Click the Map to Enlarge)');
+}
+
 // astro:page-load runs on the first visit and after every page change.
 document.addEventListener('astro:page-load', () => {
   const card = document.querySelector('dialog.card');
@@ -17,6 +32,8 @@ document.addEventListener('astro:page-load', () => {
   // showModal() dims the page, keeps Tab inside the card, and listens for Esc.
   card.close();
   card.showModal();
+
+  card.querySelectorAll('.zoomable img').forEach(linkToFullSize);
 
   const closeLink = card.querySelector('.close');
   const leave = () => {
