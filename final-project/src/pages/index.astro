@@ -1,16 +1,109 @@
 ---
+import { getImage } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import hero from '../assets/hero-home.jpg';
+import { getSortedExamples, toProject } from '../lib/examples.js';
+import { url } from '../lib/url.js';
+
+const projects = (await getSortedExamples()).map(toProject);
+
+const background = await getImage({ src: hero, format: 'webp', quality: 80 });
+
+// Suggested sources: Thomas needs to read these and keep, swap, or add to them.
+const sources = [
+  { title: 'A Companion to Digital Humanities', url: 'https://companions.digitalhumanities.org/DH/' },
+  { title: 'Debates in the Digital Humanities', url: 'https://dhdebates.gc.cuny.edu/projects/debates-in-the-digital-humanities' },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Home" fit>
+  <div class="hero" style={`background-image: url('${background.src}')`}>
+    <div class="panel edge">
+      <h1>What Are the Digital Humanities?</h1>
+      <p class="definition">
+        The “Digital Humanities” describes an academic discipline where{' '}
+        <span class="code coral">computational methods</span>,{' '}
+        <span class="pixel yellow">digital technology</span>, and the{' '}
+        <span class="print green">humanities</span> all meet. Those immersed in
+        this field seek to employ technological and computational methods to say
+        something new and substantial about the human experience, past and present.
+      </p>
+      <p class="sources">
+        Sources:{' '}
+        {sources.map((source, i) => (
+          <Fragment>{i > 0 && ', '}<a href={source.url}>{source.title}</a></Fragment>
+        ))}
+      </p>
+      <a class="eyebrow" href={url('collections/')}>Explore Examples <span aria-hidden="true">→</span></a>
+      <ul class="cards">
+        {projects.map((project) => (
+          <li>
+            <a class:list={['card', 'edge', project.color]} href={project.href}>
+              <strong>{project.title}</strong>
+              <span class="kind">{project.kind}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: center / cover;
+  }
+  .panel {
+    width: min(47rem, 100%);
+    padding: 2rem clamp(1.25rem, 5vw, 3.25rem);
+    background: #0a0b0cd1;
+    backdrop-filter: blur(5px);
+    text-align: center;
+  }
+  h1 { margin-bottom: 1.25rem; font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+  .definition {
+    margin: 0 0 1.1rem;
+    font-size: 1.0625rem;
+    /* Tall enough for the biggest accent font, so every line gap is equal. */
+    line-height: 2;
+    text-align: justify;
+    text-align-last: center;
+  }
+  /* line-height 0 stops a larger word from pushing its own line apart. */
+  .definition span { color: var(--accent); line-height: 0 !important; }
+  .code { font: 1.45em 'VT323', monospace; }
+  .pixel { font: 1.2em 'Workbench', monospace; word-spacing: -0.3em; }
+  .print { font: italic 1.62em 'Fell', Georgia, serif; }
+  .sources { margin: 0 0 0.9rem; color: #b3bbbe; font-size: 0.875rem; }
+  .eyebrow { display: inline-block; margin-bottom: 0.6rem; padding: 0.3rem; font-size: 0.8125rem; font-weight: 560; letter-spacing: 0.04em; text-decoration: none; }
+  .eyebrow:hover { text-decoration: underline; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+  .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 0.8rem 0.9rem;
+    border-top: 2px solid var(--accent);
+    background: #15181ae0;
+    color: var(--ink);
+    font-size: 0.875rem;
+    line-height: 1.35;
+    text-align: left;
+    text-decoration: none;
+  }
+  .card:hover { background: #23282be6; }
+  .card strong { font-weight: 560; }
+  .kind { color: #b3bbbe; font-size: 0.75rem; }
+
+  @media (max-width: 560px) {
+    /* Justified text leaves wide holes in narrow columns. */
+    .definition { text-align: center; }
+    .cards { grid-template-columns: 1fr; }
+  }
+</style>

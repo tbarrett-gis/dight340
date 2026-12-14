@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getSortedExamples } from '../lib/examples.js';
+
+const examples = await getSortedExamples();
+
+// The pictures blended into the home page background.
+const background = [
+  { name: 'Rice Fields in Cambodia', credit: '© Jim Christensen' },
+  { name: 'The Louvre with a Historical Map', credit: 'Thomas Barrett' },
+  { name: 'The Met, Fifth Avenue', credit: 'Hugo Schneider, CC BY-SA 2.0', url: 'https://commons.wikimedia.org/wiki/File:Metropolitan_Museum_of_Art_(The_Met)_-_Central_Park,_NYC.jpg' },
+  { name: 'Map of Southeast Asia, Rigobert Bonne', credit: 'Public domain', url: 'https://commons.wikimedia.org/wiki/File:Rigobert-Bonne-Atlas-de-toutes-les-parties-connues-du-globe-terrestre_MG_0005.tif' },
+  { name: 'Map of New York City, Magnus, 1855', credit: 'Public domain', url: 'https://commons.wikimedia.org/wiki/File:1855_Magnus_Map_of_New_York_City_and_Brooklyn_-_Geographicus_-_NewYorkCity-magnus-1855.jpg' },
+];
+---
+
+<Layout title="Credits">
+  <div class="wrap reading prose">
+    <h1>Credits</h1>
+
+    <h2>Home Page Background</h2>
+    <p>A composite of these pictures, converted to grayscale, tinted, and blended.</p>
+    <ul>
+      {background.map((picture) => (
+        <li>{picture.url ? <a href={picture.url}>{picture.name}</a> : picture.name}: {picture.credit}</li>
+      ))}
+    </ul>
+
+    {examples.map(({ id, data }) => (
+      <section aria-labelledby={id}>
+        <h2 id={id}>{data.title}</h2>
+        <ul>
+          <li>Cover: {data.cover.creditUrl ? <a href={data.cover.creditUrl}>{data.cover.credit}</a> : data.cover.credit}</li>
+          {data.picturesCredit && <li>Pictures in the Text: {data.picturesCredit}</li>}
+          {data.metObjectId && <li>Artworks: The Metropolitan Museum of Art, public domain. Each one links to its record.</li>}
+        </ul>
+      </section>
+    ))}
+
+    <h2>Globe and Fonts</h2>
+    <ul>
+      <li>Country Outlines: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, public domain</li>
+      <li>Fonts: Archivo, VT323, Workbench, and IM Fell English, from <a href="https://fonts.google.com/">Google Fonts</a></li>
+    </ul>
+  </div>
+</Layout>
