@@ -1,1 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#0a0b0c" d="M0 0h32v32H0z"/><circle cx="16" cy="9.5" r="5" fill="#f0705a"/><circle cx="9" cy="21.5" r="5" fill="#e8c15a"/><circle cx="23" cy="21.5" r="5" fill="#6fc3a6"/></svg>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 32 32"
+   version="1.1"
+   id="svg3"
+   sodipodi:docname="favicon.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs3" />
+  <sodipodi:namedview
+     id="namedview3"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="11.833868"
+     inkscape:cx="15.252832"
+     inkscape:cy="18.632961"
+     inkscape:window-width="1024"
+     inkscape:window-height="842"
+     inkscape:window-x="0"
+     inkscape:window-y="30"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg3" />
+  <rect
+     style="fill:#000000"
+     id="rect1"
+     width="32"
+     height="32"
+     x="0"
+     y="0"
+     ry="7.0982709" />
+  <circle
+     cx="16"
+     cy="10.154967"
+     r="5"
+     fill="#f0705a"
+     id="circle1" />
+  <circle
+     cx="9.9295359"
+     cy="20.978943"
+     r="5"
+     fill="#e8c15a"
+     id="circle2" />
+  <circle
+     cx="22.070465"
+     cy="20.978943"
+     r="5"
+     fill="#6fc3a6"
+     id="circle3" />
+</svg>

@@ -65,8 +65,8 @@ h1, h2, h3 {
   text-wrap: balance;
   margin: 0;
 }
-/* Page and project titles. */
-h1, .title {
+/* Page titles, project titles, and section headings. */
+h1, h2, .title {
   font-family: var(--title-font);
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -127,7 +127,7 @@ img { max-width: 100%; height: auto; }
 .reading h1 { font-size: 2rem; margin-bottom: 1.25rem; }
 
 /* Text that comes from a Markdown file. */
-.prose h2 { font-size: 1.15rem; margin: 2rem 0 0.6rem; }
+.prose h2 { font-size: 1.3rem; margin: 2rem 0 0.6rem; }
 .prose h3 { font-size: 1rem; margin: 1.5rem 0 0.5rem; }
 .prose > :first-child { margin-top: 0; }
 /* A picture in Markdown, with its caption in italics on the next line. */
