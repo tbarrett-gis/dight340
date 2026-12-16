@@ -25,6 +25,17 @@ const parseNotes = (text) => {
   return data;
 };
 
+// Added for this site: the template's section headings, shown in Title Case.
+// Only the rendered page changes; each NOTES.md file keeps the course's wording.
+const TITLE_CASE = {
+  'AI use': 'AI Use',
+  'Accepted / changed / rejected': 'Accepted / Changed / Rejected',
+  'Dig deeper': 'Dig Deeper',
+  'Open questions': 'Open Questions',
+};
+const showTitleCase = (text) =>
+  text.replace(/^## (.+)$/gm, (line, heading) => `## ${TITLE_CASE[heading.trim()] ?? heading}`);
+
 // The repo root is the nearest folder above this site that has a sparks/ folder.
 const findRepoRoot = async () => {
   let dir = resolve('.');
@@ -48,14 +59,14 @@ export const notesLoader = {
         if (text === null) continue;
         // parseData checks the entry against your schema, and stops the build if it fails.
         const data = await parseData({ id: folder, data: { ...parseNotes(text), kind } });
-        store.set({ id: folder, data, body: text, rendered: await renderMarkdown(text) });
+        store.set({ id: folder, data, body: text, rendered: await renderMarkdown(showTitleCase(text)) });
       }
     }
     // Added for this site: the final project's own NOTES.md, after the Prototypes.
     const finalText = await readFile(join(root, 'final-project', 'NOTES.md'), 'utf8').catch(() => null);
     if (finalText !== null) {
       const data = await parseData({ id: 'final-project', data: { ...parseNotes(finalText), kind: 'final' } });
-      store.set({ id: 'final-project', data, body: finalText, rendered: await renderMarkdown(finalText) });
+      store.set({ id: 'final-project', data, body: finalText, rendered: await renderMarkdown(showTitleCase(finalText)) });
     }
   },
 };

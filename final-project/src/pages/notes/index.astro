@@ -21,8 +21,10 @@ const groups = [
         <h2 id={group.id}>{group.label}</h2>
         <ul>
           {group.notes.map((note) => {
-            const { code, name } = splitTitle(note.data.title);
-            return <li><a href={url(`notes/${note.id}/`)}><span>{code}</span>{name}</a></li>;
+            // The final project has no S or P number, so it gets the label "FINAL".
+            const isFinal = note.data.kind === 'final';
+            const { code, name } = isFinal ? { code: 'FINAL', name: note.data.title } : splitTitle(note.data.title);
+            return <li><a class:list={{ final: isFinal }} href={url(`notes/${note.id}/`)}><span>{code}</span>{name}</a></li>;
           })}
         </ul>
       </section>
@@ -36,4 +38,7 @@ const groups = [
   a { display: grid; grid-template-columns: 3.25rem 1fr; padding: 0.7rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
   a:hover { background: var(--panel); text-decoration: underline; }
   span { color: var(--muted); }
+  /* "FINAL" is wider than "S07", so this row sizes its first column to fit and
+     keeps the same space before the name as the other rows. */
+  a.final { grid-template-columns: auto 1fr; column-gap: 1.55rem; }
 </style>
