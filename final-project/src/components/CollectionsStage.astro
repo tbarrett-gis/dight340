@@ -43,7 +43,11 @@ const { projects, activeId = null } = Astro.props;
   a:hover strong { color: var(--accent); }
   a:hover svg { stroke: var(--accent); translate: 4px; }
 
-  @media (max-width: 760px) {
+  /* Narrow or tall windows: the globe sits above the list, and the page scrolls.
+     Keep this the same as STACKED in Globe.svelte. */
+  @media (max-width: 1079px), (max-aspect-ratio: 139/100) {
+    :global(body.fit) { height: auto; overflow: visible; }
+    :global(body.fit main) { display: block; }
     .stage { height: auto; min-height: 0; }
     .side { width: 100%; padding-block: 1rem 2.5rem; }
   }

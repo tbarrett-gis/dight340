@@ -35,8 +35,8 @@ The most volatile material that may break doesn't pertain to the content, I alre
 - [x] 2. Astro skeleton live: layout and nav, home with definition draft and sources, one build-time data page, BASE_URL links.
 - [x] 3. Collections: examples with schema and pages, notes index and pages.
 - [x] 4. My island works live; analysis drafted for each example.
-- [ ] 5. Vitest in Checks; axe DevTools scan clean on each kind of page; reflections drafted.
-- [ ] 6. Screen-reader pass; NOTES.md complete; /check passes.
+- [x] 5. Vitest in Checks; axe DevTools scan clean on each kind of page; reflections drafted.
+- [x] 6. Screen-reader pass; NOTES.md complete; /check passes.
 
 **Changes after review:**
 1. As now stated on my website and in the `Reflections` page, I now have what I feel is a better definition of the Digital Humanities: "Digital Humanities is a field of study that allows humans to ask questions about the human experience through the use of computational methods and digital data. In turn, these methods not only allow us to analyze humanity, but also allow us to share what we find valuable about it with other humans, as assisted by technology."

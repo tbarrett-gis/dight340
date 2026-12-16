@@ -36,13 +36,16 @@
   let drag: { x: number; y: number; moved: number } | null = null;
 
   const prefersLessMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // When the globe would run into the list, it moves above it instead. Keep this
+  // the same as the @media rule below and in CollectionsStage.astro.
+  const STACKED = '(max-width: 1079px), (max-aspect-ratio: 139/100)';
 
   // Size and centre of the globe. On wide screens it runs off the right edge.
   function layout() {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
-    return innerWidth <= 760
-      ? { width, height, radius: width * 0.44, cx: width / 2, cy: height / 2 }
+    return matchMedia(STACKED).matches
+      ? { width, height, radius: Math.min(width, height) * 0.44, cx: width / 2, cy: height / 2 }
       : { width, height, radius: Math.max(height * 0.6, width * 0.4), cx: width * 0.6, cy: height * 0.56 };
   }
 
@@ -257,8 +260,8 @@
   button { position: absolute; right: 1.5rem; bottom: 1.5rem; opacity: 0; pointer-events: none; }
   button:focus-visible { opacity: 1; }
 
-  @media (max-width: 760px) {
-    .globe { position: relative; inset: auto; height: 92vw; }
+  @media (max-width: 1079px), (max-aspect-ratio: 139/100) {
+    .globe { position: relative; inset: auto; height: min(92vw, 80svh); }
     button { right: 1rem; bottom: 0.5rem; }
   }
 </style>
