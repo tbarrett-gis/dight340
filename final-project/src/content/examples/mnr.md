@@ -27,12 +27,12 @@ The [Musées Nationaux Récupération (MNR)](https://collections.louvre.fr/en/al
 ![Map of MNR art distribution, showing loan routes radiating out from Paris to museums across France](../../assets/mnr/mnr-flow-map.png)
 *Flow of MNR Pieces, 1945 to Present*
 
-**MNR Collection by Type, per Country.** This proportional pie-chart map breaks down each country's pieces by object type (paintings, household objects, textiles, paper art, architectural ornaments, and sculptural/carved art), while the pie charts were also construed according to the size of the collection from that area. 
+**MNR Collection by Type, per Country.** This proportional pie-chart map breaks down each country's pieces by object type (paintings, household objects, textiles, paper art, architectural ornaments, and sculptural/carved art), while the pie charts were also scaled according to the size of the collection from that area. 
 
 ![Pie-chart map of the MNR collection by type, sized by total pieces per country](../../assets/mnr/mnr-pie-chart-map.png)
 *MNR Collection by Type, per Country*
 
-**MNR Art Types, Plotted Spatially.** I created this in direct response to the former map. Having noticed a pattern in certain art types by location, I was curious if it was possible to create a dot-density map depicting art types by their origin with higher spatial resolution. In so doing, I was able to produce a fascinating dot density map that vividly displayed places of origin you could've never seen otherwise—clusters of diverse art from Paris, tapestries from Aubusson, architectural pieces from Delft and Limoges, and so on. 
+**MNR Art Types, Plotted Spatially.** I created this in direct response to the former map. Having noticed a pattern in certain art types by location, I was curious if it was possible to create a dot-density map depicting art types by their origin with higher spatial resolution. In so doing, I was able to produce a fascinating dot-density map that vividly displayed places of origin you could've never seen otherwise—clusters of diverse art from Paris, tapestries from Aubusson, architectural pieces from Delft and Limoges, and so on. 
 
 ![Dot density map of MNR pieces by type across Europe and beyond](../../assets/mnr/mnr-dot-density-map.png)
 *MNR Art Types, Plotted Spatially*
@@ -44,6 +44,6 @@ The [Musées Nationaux Récupération (MNR)](https://collections.louvre.fr/en/al
 
 ## How It Fits
 
-This particular showcase of maps leans into another aspect of the digital humanities I wanted to highlight: the power of Spatial Analysis. This is something I am significantly more familiar given my background in Geospatial Science and Technology, and something others outside of the discipline may not initially anticipate. Behind every piece of art is a story, and not all stories can be easily told with labels and descriptions, but some are better told with maps.
+This particular showcase of maps leans into another aspect of the digital humanities I wanted to highlight: the power of Spatial Analysis. This is something I am significantly more familiar with given my background in Geospatial Science and Technology, and something others outside of the discipline may not initially anticipate. Behind every piece of art is a story, and not all stories can be easily told with labels and descriptions, but some are better told with maps.
 
-By conducitn spatial analysis and producing these maps, certain patterns otherwise unseen are elucidated and those interested in the humanities are able to ask more questions that would've never crossed their minds. Why is there a shift in tapestry production during a certain era? Why is there such a large representation of certain pieces in Eastern Europe? These and so many more questions and insights can be drawn by illustrating the spatial and provenance details the undergird the humanities.
+By conducting spatial analysis and producing these maps, certain patterns otherwise unseen are elucidated and those interested in the humanities are able to ask more questions that would've never crossed their minds. Why is there a shift in tapestry production during a certain era? Why is there such a large representation of certain pieces in Eastern Europe? These and so many more questions and insights can be drawn by illustrating the spatial and provenance details that undergird the humanities.

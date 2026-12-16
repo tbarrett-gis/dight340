@@ -20,20 +20,25 @@ Reflection: Nothing really interactive lives here, either everything is static l
 Notes: These will built just like Spark 11. We could use `client:load` if we want it up upon render or `client:idle`, either works as far as I understand. I would lean towards the latter because JavaScript allows people to look at the NOTES.md files, but doesn't load the necessary JavaScript until after the page is up.
 
 **My “done” list:**
-- [ ] 1. The site includes a dynamic web globe to spatially plot the three case studies for DH projects.
-- [ ] 2. The Met art tool generates images of the art along with details about its provenance, era, etc. or a description of the piece.
-- [ ] 3. The MNR page has a thumbnail gallery of all past maps of the project, as well as a comprehensive discussion of the scope of the project, and how it fits the digital humanities.
-- [ ] 4. Style must look unique, avoid the generic "AI looking" rounded pills, maintain the same basic style, colors, layout characteristics.
-- [ ] 5. The site should designed so that the viewer could tell you exactly what the digital humanities are after just a few minutes of viewing the site.
-- [ ] 6. Each of the case studies for digital humanities projects need to be stylistically simple so that anyone can quickly skim the material an understand the purpose of each project and its relationship to the digital humanities, but still have enough rich content to make it interesting and visually seamless.
+- [x] 1. The site includes a dynamic web globe to spatially plot the three case studies for DH projects.
+- [x] 2. The Met art tool generates images of the art along with details about its provenance, era, etc. or a description of the piece.
+- [x] 3. The MNR page has a thumbnail gallery of all past maps of the project, as well as a comprehensive discussion of the scope of the project, and how it fits the digital humanities.
+- [x] 4. Style must look unique, avoid the generic "AI looking" rounded pills, maintain the same basic style, colors, layout characteristics.
+- [x] 5. The site should designed so that the viewer could tell you exactly what the digital humanities are after just a few minutes of viewing the site.
+- [x] 6. Each of the case studies for digital humanities projects need to be stylistically simple so that anyone can quickly skim the material an understand the purpose of each project and its relationship to the digital humanities, but still have enough rich content to make it interesting and visually seamless.
 
 **Risks:**
 The most volatile material that may break doesn't pertain to the content, I already have a good idea of what to put where and how that's all going to work in my head. The **NOTES** collection will also be just fine as the code for that has been developed before. My only concern is in getting the Met API tap working just right. I am currently envisioning a "display case" tool that allows a user to click a certain tag representing an art category and the API extracts a random piece of art to display from that category. Should the schema of the API not fit what I'd like or if the fetch timing doesn't work, I'll need to pivot to a different idea on how to use the API (my backup is to have a normal lookup that allows people to look up artifacts by date, provenance, etc.) so we will have to see how this goes and if we need to pivot.
 
 **Milestones:**
-- [ ] 1. Intent brief, with Changes after review.
-- [ ] 2. Astro skeleton live: layout and nav, home with definition draft and sources, one build-time data page, BASE_URL links.
-- [ ] 3. Collections: examples with schema and pages, notes index and pages.
-- [ ] 4. My island works live; analysis drafted for each example.
+- [x] 1. Intent brief, with Changes after review.
+- [x] 2. Astro skeleton live: layout and nav, home with definition draft and sources, one build-time data page, BASE_URL links.
+- [x] 3. Collections: examples with schema and pages, notes index and pages.
+- [x] 4. My island works live; analysis drafted for each example.
 - [ ] 5. Vitest in Checks; axe DevTools scan clean on each kind of page; reflections drafted.
 - [ ] 6. Screen-reader pass; NOTES.md complete; /check passes.
+
+**Changes after review:**
+1. As now stated on my website and in the `Reflections` page, I now have what I feel is a better definition of the Digital Humanities: "Digital Humanities is a field of study that allows humans to ask questions about the human experience through the use of computational methods and digital data. In turn, these methods not only allow us to analyze humanity, but also allow us to share what we find valuable about it with other humans, as assisted by technology."
+2. While the original Sparks that build my semester `Notes` used `client:idle`, I actually had the site built into plain HTML so that there was no need to call information that would be easier to have built into the original site. In fact, right now there are only two things on the site that uses `client:`: the globe (which pulls from `countries.json`) and the tool to look up Met art (which fetches from the API).
+3. As expected with the Risks section earlier, we did hit a minor snag when building the Met API bit out, where the image would glitch and load onto the page after the text had already changed. To mitigate this (it worked properly, it just didn't look slick), I had Claude add a fading and dimming feature that would allow the queried output in the component to render behind a faded/dimmed screen and then come back into view. That is what currently exists, and I think it looks slick.
