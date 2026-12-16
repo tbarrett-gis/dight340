@@ -44,7 +44,7 @@ const notes = defineCollection({
   loader: notesLoader,
   schema: z.object({
     title: text('Title'),
-    kind: z.enum(['sparks', 'prototypes']),
+    kind: z.enum(['sparks', 'prototypes', 'final']),
     intent: text('Intent'),
     aiUse: text('AI use'),
     decisions: text('Accepted / changed / rejected'),

@@ -8,6 +8,7 @@ const notes = sortNotes(await getCollection('notes'));
 const groups = [
   { id: 'sparks', label: 'Sparks' },
   { id: 'prototypes', label: 'Prototypes' },
+  { id: 'final', label: 'Final Project' },
 ].map((group) => ({ ...group, notes: notes.filter((note) => note.data.kind === group.id) }));
 ---
 

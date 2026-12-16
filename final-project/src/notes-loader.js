@@ -51,5 +51,11 @@ export const notesLoader = {
         store.set({ id: folder, data, body: text, rendered: await renderMarkdown(text) });
       }
     }
+    // Added for this site: the final project's own NOTES.md, after the Prototypes.
+    const finalText = await readFile(join(root, 'final-project', 'NOTES.md'), 'utf8').catch(() => null);
+    if (finalText !== null) {
+      const data = await parseData({ id: 'final-project', data: { ...parseNotes(finalText), kind: 'final' } });
+      store.set({ id: 'final-project', data, body: finalText, rendered: await renderMarkdown(finalText) });
+    }
   },
 };

@@ -1,6 +1,6 @@
 // Helpers for the notes collection. They take the notes as an argument, so
 // they can be tested without Astro.
-const KIND_ORDER = ['sparks', 'prototypes'];
+const KIND_ORDER = ['sparks', 'prototypes', 'final'];
 
 // Sparks before Prototypes, then by folder name (s01, s02 … p01, p02 …).
 export function sortNotes(notes) {
